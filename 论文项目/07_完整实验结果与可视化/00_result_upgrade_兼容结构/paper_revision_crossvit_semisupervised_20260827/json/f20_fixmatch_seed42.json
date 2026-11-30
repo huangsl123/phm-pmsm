@@ -1,0 +1,198 @@
+{
+  "fraction": 0.2,
+  "method": "fixmatch",
+  "seed": 42,
+  "target_labels_exposed": 540,
+  "source_accuracy": 74.50980392156863,
+  "target_accuracy": 77.51633986928104,
+  "balance_score": 75.98334260617402,
+  "worst_domain_accuracy": 74.50980392156863,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f20_fixmatch_seed42.pth",
+  "checkpoint_sha256": "7ba19679e3784a22e52e8a5b0020e8fd415fb2725220dcd6148f29c772ee828f",
+  "pseudo_history": [
+    {
+      "epoch": 0,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 1,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 2,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 3,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 4,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 5,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 6,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 7,
+      "coverage": 0.002840909090909091
+    },
+    {
+      "epoch": 8,
+      "coverage": 0.010416666666666666
+    },
+    {
+      "epoch": 9,
+      "coverage": 0.02462121212121212
+    },
+    {
+      "epoch": 10,
+      "coverage": 0.04261363636363636
+    },
+    {
+      "epoch": 11,
+      "coverage": 0.057291666666666664
+    },
+    {
+      "epoch": 12,
+      "coverage": 0.07102272727272728
+    },
+    {
+      "epoch": 13,
+      "coverage": 0.0928030303030303
+    },
+    {
+      "epoch": 14,
+      "coverage": 0.13210227272727273
+    },
+    {
+      "epoch": 15,
+      "coverage": 0.18418560606060605
+    },
+    {
+      "epoch": 16,
+      "coverage": 0.24621212121212122
+    },
+    {
+      "epoch": 17,
+      "coverage": 0.3072916666666667
+    },
+    {
+      "epoch": 18,
+      "coverage": 0.3603219696969697
+    },
+    {
+      "epoch": 19,
+      "coverage": 0.4024621212121212
+    },
+    {
+      "epoch": 20,
+      "coverage": 0.4356060606060606
+    },
+    {
+      "epoch": 21,
+      "coverage": 0.4678030303030303
+    },
+    {
+      "epoch": 22,
+      "coverage": 0.49763257575757575
+    },
+    {
+      "epoch": 23,
+      "coverage": 0.5255681818181818
+    },
+    {
+      "epoch": 24,
+      "coverage": 0.5501893939393939
+    },
+    {
+      "epoch": 25,
+      "coverage": 0.5696022727272727
+    },
+    {
+      "epoch": 26,
+      "coverage": 0.5890151515151515
+    },
+    {
+      "epoch": 27,
+      "coverage": 0.6117424242424242
+    },
+    {
+      "epoch": 28,
+      "coverage": 0.631155303030303
+    },
+    {
+      "epoch": 29,
+      "coverage": 0.6439393939393939
+    },
+    {
+      "epoch": 30,
+      "coverage": 0.6581439393939394
+    },
+    {
+      "epoch": 31,
+      "coverage": 0.6676136363636364
+    },
+    {
+      "epoch": 32,
+      "coverage": 0.6851325757575758
+    },
+    {
+      "epoch": 33,
+      "coverage": 0.6927083333333334
+    },
+    {
+      "epoch": 34,
+      "coverage": 0.7111742424242424
+    },
+    {
+      "epoch": 35,
+      "coverage": 0.7182765151515151
+    },
+    {
+      "epoch": 36,
+      "coverage": 0.7239583333333334
+    },
+    {
+      "epoch": 37,
+      "coverage": 0.7329545454545454
+    },
+    {
+      "epoch": 38,
+      "coverage": 0.7386363636363636
+    },
+    {
+      "epoch": 39,
+      "coverage": 0.7419507575757576
+    },
+    {
+      "epoch": 40,
+      "coverage": 0.7410037878787878
+    },
+    {
+      "epoch": 41,
+      "coverage": 0.7443181818181818
+    },
+    {
+      "epoch": 42,
+      "coverage": 0.7443181818181818
+    },
+    {
+      "epoch": 43,
+      "coverage": 0.7504734848484849
+    },
+    {
+      "epoch": 44,
+      "coverage": 0.7533143939393939
+    },
+    {
+      "epoch": 45,
+      "coverage": 0.7509469696969697
+    }
+  ]
+}

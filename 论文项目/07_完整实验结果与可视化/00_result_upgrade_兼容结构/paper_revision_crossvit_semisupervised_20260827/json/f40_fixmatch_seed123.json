@@ -1,0 +1,102 @@
+{
+  "fraction": 0.4,
+  "method": "fixmatch",
+  "seed": 123,
+  "target_labels_exposed": 1080,
+  "source_accuracy": 63.66013071895425,
+  "target_accuracy": 62.87581699346405,
+  "balance_score": 63.26554313185329,
+  "worst_domain_accuracy": 62.87581699346405,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f40_fixmatch_seed123.pth",
+  "checkpoint_sha256": "b35d8bdefd751faba1a05851c00bf284feb6aca0fd8a73aabd1418ba971a171d",
+  "pseudo_history": [
+    {
+      "epoch": 0,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 1,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 2,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 3,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 4,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 5,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 6,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 7,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 8,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 9,
+      "coverage": 0.00125
+    },
+    {
+      "epoch": 10,
+      "coverage": 0.006875
+    },
+    {
+      "epoch": 11,
+      "coverage": 0.019375
+    },
+    {
+      "epoch": 12,
+      "coverage": 0.034375
+    },
+    {
+      "epoch": 13,
+      "coverage": 0.05
+    },
+    {
+      "epoch": 14,
+      "coverage": 0.0625
+    },
+    {
+      "epoch": 15,
+      "coverage": 0.080625
+    },
+    {
+      "epoch": 16,
+      "coverage": 0.099375
+    },
+    {
+      "epoch": 17,
+      "coverage": 0.118125
+    },
+    {
+      "epoch": 18,
+      "coverage": 0.130625
+    },
+    {
+      "epoch": 19,
+      "coverage": 0.145
+    },
+    {
+      "epoch": 20,
+      "coverage": 0.168125
+    },
+    {
+      "epoch": 21,
+      "coverage": 0.19375
+    }
+  ]
+}

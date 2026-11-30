@@ -1,0 +1,14 @@
+{
+  "direction": "1.0kW_to_1.5kW",
+  "source_power": "1.0kW",
+  "target_power": "1.5kW",
+  "method": "source_only",
+  "seed": 42,
+  "source_accuracy": 13.333333333333334,
+  "target_accuracy": 3.3333333333333335,
+  "balance_score": 5.333333333333334,
+  "worst_domain_accuracy": 3.3333333333333335,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_smoke_20260827/models/1.0kW_to_1.5kW_source_only_seed42.pth",
+  "checkpoint_sha256": "2598b9dec9aa6a60ff5dd614aeaad6d11cf75ac352ca40e0ff5b7ef663302743",
+  "target_labels_used_for_training": false
+}

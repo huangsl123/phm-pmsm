@@ -1,0 +1,198 @@
+**********************
+PowerShell transcript start
+Start time: 20260910153851
+Username: HUANGSL\huangsl
+RunAs User: HUANGSL\huangsl
+Configuration Name: 
+Machine: HUANGSL (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -NoProfile -ExecutionPolicy Bypass -File D:\phm-pmsm\phm-pmsm\C_drive_cleanup_confirmed.ps1
+Process ID: 39096
+PSVersion: 7.6.3
+PSEdition: Core
+GitCommitId: 7.6.3
+OS: Microsoft Windows 10.0.26200
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is D:\phm-pmsm\phm-pmsm\C_drive_cleanup_20260910_153851.log
+Close VS Code, Claude Code, Feishu/Lark, QQ, Tencent Video, AutoCAD and SOLIDWORKS Electrical if they are open.
+
+REMOVED 2.82 GB  PyCharm Java crash dump  C:\Users\HuangShiLang\java_error_in_pycharm.hprof
+REMOVED 0.21 GB  Old VS Code extension anthropic.claude-code-2.1.259-win32-x64  C:\Users\黄诗琅\.vscode\extensions\anthropic.claude-code-2.1.259-win32-x64
+REMOVED 0.21 GB  Old VS Code extension anthropic.claude-code-2.1.261-win32-x64  C:\Users\黄诗琅\.vscode\extensions\anthropic.claude-code-2.1.261-win32-x64
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Access to the path 'C:\Users\黄诗琅\.vscode\extensions\anthropic.claude-code-2.1.263-win32-x64\resources\audio-capture\x64-win32\audio-capture.node' is denied."
+WARNING: FAILED  Old VS Code extension anthropic.claude-code-2.1.263-win32-x64  C:\Users\黄诗琅\.vscode\extensions\anthropic.claude-code-2.1.263-win32-x64  Access to the path 'C:\Users\黄诗琅\.vscode\extensions\anthropic.claude-code-2.1.263-win32-x64\resources\audio-capture\x64-win32\audio-capture.node' is denied.
+REMOVED 0.06 GB  Old VS Code extension myriad-dreamin.tinymist-0.15.2-win32-x64  C:\Users\黄诗琅\.vscode\extensions\myriad-dreamin.tinymist-0.15.2-win32-x64
+REMOVED 0.07 GB  Old VS Code extension myriad-dreamin.tinymist-0.15.4-win32-x64  C:\Users\黄诗琅\.vscode\extensions\myriad-dreamin.tinymist-0.15.4-win32-x64
+REMOVED 0.07 GB  Old VS Code extension myriad-dreamin.tinymist-0.15.6-win32-x64  C:\Users\黄诗琅\.vscode\extensions\myriad-dreamin.tinymist-0.15.6-win32-x64
+REMOVED 0.95 GB  Old VS Code extension openai.chatgpt-26.825.51511-win32-x64  C:\Users\黄诗琅\.vscode\extensions\openai.chatgpt-26.825.51511-win32-x64
+REMOVED 0.94 GB  Old VS Code extension openai.chatgpt-26.901.22334-win32-x64  C:\Users\黄诗琅\.vscode\extensions\openai.chatgpt-26.901.22334-win32-x64
+REMOVED 0.05 GB  Old VS Code extension shd101wyy.markdown-preview-enhanced-0.8.33  C:\Users\黄诗琅\.vscode\extensions\shd101wyy.markdown-preview-enhanced-0.8.33
+REMOVED 0.05 GB  Old VS Code extension shd101wyy.markdown-preview-enhanced-0.8.34  C:\Users\黄诗琅\.vscode\extensions\shd101wyy.markdown-preview-enhanced-0.8.34
+REMOVED 0.10 GB  Old cached VSIX anthropic.claude-code-2.1.259-win32-x64  C:\Users\黄诗琅\AppData\Roaming\Code\CachedExtensionVSIXs\anthropic.claude-code-2.1.259-win32-x64
+REMOVED 0.10 GB  Old cached VSIX anthropic.claude-code-2.1.261-win32-x64  C:\Users\黄诗琅\AppData\Roaming\Code\CachedExtensionVSIXs\anthropic.claude-code-2.1.261-win32-x64
+REMOVED 0.10 GB  Old cached VSIX anthropic.claude-code-2.1.263-win32-x64  C:\Users\黄诗琅\AppData\Roaming\Code\CachedExtensionVSIXs\anthropic.claude-code-2.1.263-win32-x64
+REMOVED 0.03 GB  Old cached VSIX myriad-dreamin.tinymist-0.15.2-win32-x64  C:\Users\黄诗琅\AppData\Roaming\Code\CachedExtensionVSIXs\myriad-dreamin.tinymist-0.15.2-win32-x64
+REMOVED 0.03 GB  Old cached VSIX myriad-dreamin.tinymist-0.15.4-win32-x64  C:\Users\黄诗琅\AppData\Roaming\Code\CachedExtensionVSIXs\myriad-dreamin.tinymist-0.15.4-win32-x64
+REMOVED 0.03 GB  Old cached VSIX myriad-dreamin.tinymist-0.15.6-win32-x64  C:\Users\黄诗琅\AppData\Roaming\Code\CachedExtensionVSIXs\myriad-dreamin.tinymist-0.15.6-win32-x64
+REMOVED 0.37 GB  Old cached VSIX openai.chatgpt-26.825.51511-win32-x64  C:\Users\黄诗琅\AppData\Roaming\Code\CachedExtensionVSIXs\openai.chatgpt-26.825.51511-win32-x64
+REMOVED 0.37 GB  Old cached VSIX openai.chatgpt-26.901.22334-win32-x64  C:\Users\黄诗琅\AppData\Roaming\Code\CachedExtensionVSIXs\openai.chatgpt-26.901.22334-win32-x64
+REMOVED 0.02 GB  Old cached VSIX shd101wyy.markdown-preview-enhanced-0.8.33  C:\Users\黄诗琅\AppData\Roaming\Code\CachedExtensionVSIXs\shd101wyy.markdown-preview-enhanced-0.8.33
+REMOVED 0.02 GB  Old cached VSIX shd101wyy.markdown-preview-enhanced-0.8.34  C:\Users\黄诗琅\AppData\Roaming\Code\CachedExtensionVSIXs\shd101wyy.markdown-preview-enhanced-0.8.34
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Access to the path 'C:\Users\黄诗琅\AppData\Local\Temp\is-IB8SU.tmp\CodeSetup-stable-645f29cc3176500b4b5762ba887cf2a7f0ffdf2c.tmp' is denied."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\is-IB8SU.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\vscode-stable-user-x64\CodeSetup-stable-645f29cc3176500b4b5762ba887cf2a7f0ffdf2c.exe' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\vscode-stable-user-x64
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\095bfd21-d763-4170-bd82-69f32c3b42d9.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\095bfd21-d763-4170-bd82-69f32c3b42d9.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\13ddd2b5-fe08-43bc-bc78-40047c9547b9.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\13ddd2b5-fe08-43bc-bc78-40047c9547b9.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\16defa80-4f70-44e1-a596-9ed0f0fe965b.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\16defa80-4f70-44e1-a596-9ed0f0fe965b.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\2f3db527-db16-45c6-99a6-43bafd2d65e1.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\2f3db527-db16-45c6-99a6-43bafd2d65e1.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\322f8417-39d5-425c-8b38-b791515b8fc1.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\322f8417-39d5-425c-8b38-b791515b8fc1.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\44947434-c77a-4935-af69-b56e6961e64b.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\44947434-c77a-4935-af69-b56e6961e64b.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\4f9fcf63-adc7-4ab5-b9a4-2d16e0e48123.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\4f9fcf63-adc7-4ab5-b9a4-2d16e0e48123.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\6774565e-e11e-4481-ade6-afe432519a94.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\6774565e-e11e-4481-ade6-afe432519a94.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\77e0355d-0aeb-45fb-8173-ea88dbfc3cb0.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\77e0355d-0aeb-45fb-8173-ea88dbfc3cb0.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\834aaaa6-d947-4827-abd1-54abacba8bec.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\834aaaa6-d947-4827-abd1-54abacba8bec.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\9db74a8b-b3e0-4713-95d6-cdfdcb2d86a2.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\9db74a8b-b3e0-4713-95d6-cdfdcb2d86a2.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\ab976252-83db-4c3a-b050-51ee4d385fdc.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\ab976252-83db-4c3a-b050-51ee4d385fdc.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\APPX.6upiuai6qpucv6gmabkjfk1i.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\APPX.6upiuai6qpucv6gmabkjfk1i.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\APPX.pm0338ev8q01pxwiixwim37vd.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\APPX.pm0338ev8q01pxwiixwim37vd.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\b84dd938-3a2f-4890-a5c5-52a9c731e458.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\b84dd938-3a2f-4890-a5c5-52a9c731e458.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\c39c7403-5c93-43c1-8b3e-40b819364369.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\c39c7403-5c93-43c1-8b3e-40b819364369.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\d120f96c-e595-4dd2-9f5b-495614c653b4.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\d120f96c-e595-4dd2-9f5b-495614c653b4.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\d9bfc77a-35aa-4565-90ab-d7a95fb66a59.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\d9bfc77a-35aa-4565-90ab-d7a95fb66a59.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\e670f04b-7e63-422b-9afe-9767c28e9b10.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\e670f04b-7e63-422b-9afe-9767c28e9b10.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\e6d7844c-0cd7-4a0e-837d-38aec790de9f.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\e6d7844c-0cd7-4a0e-837d-38aec790de9f.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\e8976813-11f2-4264-8409-f2520a4447ce.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\e8976813-11f2-4264-8409-f2520a4447ce.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\f0de0c11-e7fe-45f1-9002-da064b43f3ce.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\f0de0c11-e7fe-45f1-9002-da064b43f3ce.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\f84eb132-a61b-4f63-91f6-d3ed83718176.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\f84eb132-a61b-4f63-91f6-d3ed83718176.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\fadc9b90-f59d-40f4-80cc-decb95d072fe.tmp' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\fadc9b90-f59d-40f4-80cc-decb95d072fe.tmp
+PS>TerminatingError(Remove-Item): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The process cannot access the file 'C:\Users\黄诗琅\AppData\Local\Temp\Setup Log 2026-09-10 #001.txt' because it is being used by another process."
+WARNING: SKIPPED locked/denied item: C:\Users\黄诗琅\AppData\Local\Temp\Setup Log 2026-09-10 #001.txt
+CLEARED 0.00 GB  Current-user temporary files  C:\Users\黄诗琅\AppData\Local\Temp
+CLEARED 0.30 GB  Adobe temporary files  C:\adobeTemp
+CLEARED 0.87 GB  Windows Update downloaded files  C:\Windows\SoftwareDistribution\Download
+WARNING: Waiting for service 'Background Intelligent Transfer Service (bits)' to start...
+WARNING: Waiting for service 'Background Intelligent Transfer Service (bits)' to start...
+REMOVED 0.69 GB  Feishu/Lark update installers  C:\Users\黄诗琅\AppData\Roaming\LarkShell\update
+REMOVED 0.19 GB  Bilibili update installer  C:\Users\黄诗琅\AppData\Local\bilibili-updater\installer.exe
+REMOVED 0.26 GB  Huawei Cloud update installer  C:\Users\黄诗琅\AppData\Local\HuaweiCloud\LiveUpdateCloudSuite\full\11.2.6.300\HuaweiCloud_11.2.6.300_x64.exe
+REMOVED 0.16 GB  QQ update installer  C:\Users\黄诗琅\AppData\Roaming\QQ\packages\full\QQ-9.9.19-35469-win64.exe
+ABSENT  Tencent Video/QQLive  C:\Users\黄诗琅\AppData\Local\Tencent\QQLive
+REMOVED 1.78 GB  Tencent Video/QQLive  C:\Users\黄诗琅\AppData\Roaming\Tencent\QQLive
+ABSENT  Tencent Video/QQLive  C:\Users\HuangShiLang\AppData\Local\Tencent\QQLive
+REMOVED 0.00 GB  Tencent Video/QQLive  C:\Users\HuangShiLang\AppData\Roaming\Tencent\QQLive
+ABSENT  Tencent Video/QQLive  C:\Program Files\Tencent\QQLive
+REMOVED 0.00 GB  Tencent Video/QQLive  C:\Program Files (x86)\Tencent\QQLive
+REMOVED 0.00 GB  Tencent Video/QQLive  C:\ProgramData\Tencent\QQLive
+UNINSTALLING  Windows Subsystem for Linux 2.6.3.0  {B637A6A6-5591-4503-AFD8-776164EB837A}
+MSI RESULT 0  Windows Subsystem for Linux 2.6.3.0
+UNINSTALLING  AutoCAD 2023 Simplified Chinese  {28B89EEF-6101-0804-2102-CF3F3A09B77D}
+MSI RESULT 0  AutoCAD 2023 Simplified Chinese
+UNINSTALLING  AutoCAD 2023 Shared Language Pack  {28B89EEF-6101-0804-5102-CF3F3A09B77D}
+WARNING: MSI FAILED with exit code 1603: AutoCAD 2023 Shared Language Pack
+UNINSTALLING  AutoCAD 2023 Shared  {28B89EEF-6101-0000-4102-CF3F3A09B77D}
+MSI RESULT 3010  AutoCAD 2023 Shared
+UNINSTALLING  Autodesk Inventor Interoperability 2023  {E2B54F9E-FF26-47AE-9AE1-D7AFBC32DE0C}
+MSI RESULT 0  Autodesk Inventor Interoperability 2023
+UNINSTALLING  Autodesk Interoperability Engine Manager  {C4EFAB73-D98A-3676-A3F8-142FC78E0EF3}
+MSI RESULT 0  Autodesk Interoperability Engine Manager
+UNINSTALLING  Autodesk Genuine Service  {21DE6405-91DE-4A69-A8FB-483847F702C6}
+WARNING: MSI FAILED with exit code 1603: Autodesk Genuine Service
+WARNING: Some Autodesk products remain registered; Autodesk leftover directories were preserved.
+
+DisplayName                                                       DisplayVersion
+-----------                                                       --------------
+Autodesk Genuine Service                                          7.4.0.223
+AutoCAD 2023 Shared Language Pack - 简体中文 (Simplified Chinese) 24.2.53.0
+
+
+SQL Server removal window will open.
+Choose Remove, select instance TEW_SQLEXPRESS, and select all instance features.
+UNINSTALLING  SQL component {5E366957-8D78-4BB5-A790-96F97A9766BD}  {5E366957-8D78-4BB5-A790-96F97A9766BD}
+MSI RESULT 0  SQL component {5E366957-8D78-4BB5-A790-96F97A9766BD}
+UNINSTALLING  SQL component {5825CDC4-4E99-4CF9-91FE-DB60C0E2F5EA}  {5825CDC4-4E99-4CF9-91FE-DB60C0E2F5EA}
+MSI RESULT 1605  SQL component {5825CDC4-4E99-4CF9-91FE-DB60C0E2F5EA}
+UNINSTALLING  SQL component {31D27B41-A051-49D8-907A-62E0F4A2188C}  {31D27B41-A051-49D8-907A-62E0F4A2188C}
+MSI RESULT 0  SQL component {31D27B41-A051-49D8-907A-62E0F4A2188C}
+UNINSTALLING  SQL component {3E5195F5-ED93-4406-B149-F9F66F35E851}  {3E5195F5-ED93-4406-B149-F9F66F35E851}
+MSI RESULT 0  SQL component {3E5195F5-ED93-4406-B149-F9F66F35E851}
+UNINSTALLING  SQL component {2C33F4D4-E9A5-4DE1-ACFE-3A13464E6703}  {2C33F4D4-E9A5-4DE1-ACFE-3A13464E6703}
+MSI RESULT 0  SQL component {2C33F4D4-E9A5-4DE1-ACFE-3A13464E6703}
+UNINSTALLING  SQL component {D459615B-83B0-408F-8F39-6CC07C277BA6}  {D459615B-83B0-408F-8F39-6CC07C277BA6}
+MSI RESULT 1605  SQL component {D459615B-83B0-408F-8F39-6CC07C277BA6}
+UNINSTALLING  SQL component {5E4344C9-8B97-4ED9-8760-57E221C240F4}  {5E4344C9-8B97-4ED9-8760-57E221C240F4}
+MSI RESULT 1605  SQL component {5E4344C9-8B97-4ED9-8760-57E221C240F4}
+UNINSTALLING  SQL component {0FB552DD-543E-48E7-A6F4-2F8D82723C6A}  {0FB552DD-543E-48E7-A6F4-2F8D82723C6A}
+MSI RESULT 1605  SQL component {0FB552DD-543E-48E7-A6F4-2F8D82723C6A}
+UNINSTALLING  SQL component {99B940D5-1A49-4B6C-B26C-6A88B2C061CA}  {99B940D5-1A49-4B6C-B26C-6A88B2C061CA}
+MSI RESULT 1605  SQL component {99B940D5-1A49-4B6C-B26C-6A88B2C061CA}
+UNINSTALLING  SQL component {FD730873-33D1-4D1F-9AE0-E259586F8827}  {FD730873-33D1-4D1F-9AE0-E259586F8827}
+MSI RESULT 1605  SQL component {FD730873-33D1-4D1F-9AE0-E259586F8827}
+UNINSTALLING  SQL component {619F0B6C-C802-422A-B4E5-294E61F68473}  {619F0B6C-C802-422A-B4E5-294E61F68473}
+MSI RESULT 1605  SQL component {619F0B6C-C802-422A-B4E5-294E61F68473}
+UNINSTALLING  SQL component {DE5B7937-D5B5-4157-BC30-BB87F021CFF0}  {DE5B7937-D5B5-4157-BC30-BB87F021CFF0}
+MSI RESULT 1605  SQL component {DE5B7937-D5B5-4157-BC30-BB87F021CFF0}
+UNINSTALLING  SQL component {814D5077-C93F-42E2-B875-717007C186B9}  {814D5077-C93F-42E2-B875-717007C186B9}
+MSI RESULT 1605  SQL component {814D5077-C93F-42E2-B875-717007C186B9}
+UNINSTALLING  SQL component {FC8DC283-4A85-467F-8D0E-2FE4606DCCA1}  {FC8DC283-4A85-467F-8D0E-2FE4606DCCA1}
+MSI RESULT 1605  SQL component {FC8DC283-4A85-467F-8D0E-2FE4606DCCA1}
+UNINSTALLING  SQL component {A8581199-F913-443B-B058-8E8BF317E71C}  {A8581199-F913-443B-B058-8E8BF317E71C}
+MSI RESULT 1605  SQL component {A8581199-F913-443B-B058-8E8BF317E71C}
+UNINSTALLING  SQL component {6213D6CB-D258-47A3-B1A0-EE1E5C080DCF}  {6213D6CB-D258-47A3-B1A0-EE1E5C080DCF}
+MSI RESULT 1605  SQL component {6213D6CB-D258-47A3-B1A0-EE1E5C080DCF}
+UNINSTALLING  SQL component {8DDAEBCA-4267-4E16-9FE0-D87F21D36891}  {8DDAEBCA-4267-4E16-9FE0-D87F21D36891}
+MSI RESULT 1605  SQL component {8DDAEBCA-4267-4E16-9FE0-D87F21D36891}
+UNINSTALLING  SQL component {C7E6D4B7-CB10-4239-BA04-D9339B39D0BD}  {C7E6D4B7-CB10-4239-BA04-D9339B39D0BD}
+MSI RESULT 1605  SQL component {C7E6D4B7-CB10-4239-BA04-D9339B39D0BD}
+UNINSTALLING  SQL component {28ED6838-D8E5-454C-A813-12C5EB447CAB}  {28ED6838-D8E5-454C-A813-12C5EB447CAB}
+MSI RESULT 1605  SQL component {28ED6838-D8E5-454C-A813-12C5EB447CAB}
+UNINSTALLING  SQL component {228C3DC2-695E-4FC7-87E4-6A9CE905DA9B}  {228C3DC2-695E-4FC7-87E4-6A9CE905DA9B}
+MSI RESULT 1605  SQL component {228C3DC2-695E-4FC7-87E4-6A9CE905DA9B}
+UNINSTALLING  SQL component {2129312E-5204-4F3A-9039-B6D34DBB00FB}  {2129312E-5204-4F3A-9039-B6D34DBB00FB}
+MSI RESULT 1605  SQL component {2129312E-5204-4F3A-9039-B6D34DBB00FB}
+UNINSTALLING  SQL component {17DCED0E-5B27-453A-B2B4-E487B869B28A}  {17DCED0E-5B27-453A-B2B4-E487B869B28A}
+MSI RESULT 0  SQL component {17DCED0E-5B27-453A-B2B4-E487B869B28A}
+UNINSTALLING  SQL component {0E0F96AC-80DE-4400-A40C-429D63293651}  {0E0F96AC-80DE-4400-A40C-429D63293651}
+MSI RESULT 0  SQL component {0E0F96AC-80DE-4400-A40C-429D63293651}
+UNINSTALLING  SQL component {76EB75D2-CCF6-41A9-90B6-922DE9146276}  {76EB75D2-CCF6-41A9-90B6-922DE9146276}
+MSI RESULT 0  SQL component {76EB75D2-CCF6-41A9-90B6-922DE9146276}
+UNINSTALLING  SQL component {ADA823D7-2A3F-4FC6-96AC-C11656168D1E}  {ADA823D7-2A3F-4FC6-96AC-C11656168D1E}
+MSI RESULT 0  SQL component {ADA823D7-2A3F-4FC6-96AC-C11656168D1E}
+REMOVED 0.09 GB  SOLIDWORKS Electrical SQL instance data  C:\ProgramData\SOLIDWORKS Electrical\MSSQL15.TEW_SQLEXPRESS
+
+Logical bytes removed by direct file cleanup: 10.94 GB
+C: free space now: 13.20 GB
+Log: D:\phm-pmsm\phm-pmsm\C_drive_cleanup_20260910_153851.log
+A restart is recommended after reviewing the log. This script does not restart automatically.
+**********************
+PowerShell transcript end
+End time: 20260910161342
+**********************

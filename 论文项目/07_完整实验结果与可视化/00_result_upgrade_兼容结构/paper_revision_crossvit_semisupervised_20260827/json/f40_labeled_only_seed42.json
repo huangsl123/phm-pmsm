@@ -1,0 +1,198 @@
+{
+  "fraction": 0.4,
+  "method": "labeled_only",
+  "seed": 42,
+  "target_labels_exposed": 1080,
+  "source_accuracy": 74.77124183006536,
+  "target_accuracy": 77.51633986928104,
+  "balance_score": 76.11904962271032,
+  "worst_domain_accuracy": 74.77124183006536,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f40_labeled_only_seed42.pth",
+  "checkpoint_sha256": "005c8030032032cfadb89f1313a616c75afe7488f978c79bb7a8f0229c9d7a6b",
+  "pseudo_history": [
+    {
+      "epoch": 0,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 1,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 2,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 3,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 4,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 5,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 6,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 7,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 8,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 9,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 10,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 11,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 12,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 13,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 14,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 15,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 16,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 17,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 18,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 19,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 20,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 21,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 22,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 23,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 24,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 25,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 26,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 27,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 28,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 29,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 30,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 31,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 32,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 33,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 34,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 35,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 36,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 37,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 38,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 39,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 40,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 41,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 42,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 43,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 44,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 45,
+      "coverage": 0.0
+    }
+  ]
+}

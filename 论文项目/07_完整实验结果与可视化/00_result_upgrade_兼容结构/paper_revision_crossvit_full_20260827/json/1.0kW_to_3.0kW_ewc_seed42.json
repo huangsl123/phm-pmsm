@@ -1,0 +1,14 @@
+{
+  "direction": "1.0kW_to_3.0kW",
+  "source_power": "1.0kW",
+  "target_power": "3.0kW",
+  "method": "ewc",
+  "seed": 42,
+  "source_accuracy": 47.450980392156865,
+  "target_accuracy": 59.73856209150327,
+  "balance_score": 52.890483022477284,
+  "worst_domain_accuracy": 47.450980392156865,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_full_20260827/models/1.0kW_to_3.0kW_ewc_seed42.pth",
+  "checkpoint_sha256": "8d54eb4482572a228261832c60204c01768876c0a1a0495c21ce720f8b8de8c4",
+  "target_labels_used_for_training": true
+}

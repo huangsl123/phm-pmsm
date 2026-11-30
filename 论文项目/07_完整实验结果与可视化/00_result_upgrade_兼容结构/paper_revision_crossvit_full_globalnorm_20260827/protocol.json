@@ -1,0 +1,90 @@
+{
+  "architecture": "corrected token-level dual-view CrossViT",
+  "cross_attention": "time CLS attends all spectral patches and spectral CLS attends all time patches before pooling",
+  "input": "8192x3 current with shared three-phase RMS normalization plus jointly scaled native 3x129x125 STFT from TDMS-derived format-v2 arrays",
+  "classes": [
+    "healthy",
+    "intercoil_L1",
+    "intercoil_L2",
+    "intercoil_L3",
+    "intercoil_L4",
+    "intercoil_L5",
+    "intercoil_L6",
+    "intercoil_L7",
+    "interturn_L1",
+    "interturn_L2",
+    "interturn_L3",
+    "interturn_L4",
+    "interturn_L5",
+    "interturn_L6",
+    "interturn_L7"
+  ],
+  "directions": [
+    "1.0kW_to_3.0kW"
+  ],
+  "methods": [
+    "source_only",
+    "replay"
+  ],
+  "seeds": [
+    42
+  ],
+  "configs": {
+    "source_only": {},
+    "fine_tune": {},
+    "freeze_input": {},
+    "dann": {
+      "weight": 0.1
+    },
+    "mmd": {
+      "weight": 0.5
+    },
+    "pseudo": {
+      "threshold": 0.8
+    },
+    "lwf": {
+      "alpha": 0.5,
+      "temperature": 2.0
+    },
+    "distill": {
+      "weight": 0.2,
+      "temperature": 2.0
+    },
+    "ewc": {
+      "lambda": 10000.0
+    },
+    "replay": {
+      "weight": 1.0,
+      "ratio": "1:1"
+    }
+  },
+  "device": "cuda",
+  "arguments": {
+    "run_dir": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_full_globalnorm_20260827",
+    "directions": [
+      "1.0kW_to_3.0kW"
+    ],
+    "methods": [
+      "source_only",
+      "replay"
+    ],
+    "seeds": [
+      42
+    ],
+    "max_windows": 256,
+    "dim": 96,
+    "heads": 4,
+    "depth": 2,
+    "dropout": 0.15,
+    "batch": 64,
+    "pretrain_epochs": 40,
+    "pretrain_patience": 10,
+    "adapt_epochs": 45,
+    "adapt_patience": 12,
+    "pretrain_lr": 0.0004,
+    "adapt_lr": 0.0002,
+    "fisher_samples": 0
+  },
+  "supervised_selection": "maximum validation WDA, validation mean tie-break; test after lock",
+  "unsupervised_selection": "fixed parameters and final epoch; target labels excluded from training/selection"
+}

@@ -1,0 +1,13 @@
+{
+  "direction": "1.0kW_to_1.5kW",
+  "seed": 42,
+  "method": "replay",
+  "lr": 0.0001,
+  "weight": 1.0,
+  "source_val_accuracy": 82.48366013071896,
+  "target_val_accuracy": 74.77124183006536,
+  "balance_score": 78.43832684084995,
+  "worst_domain_accuracy": 74.77124183006536,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/search_models/1.0kW_to_1.5kW_replay_lr1em04_w1_seed42.pth",
+  "checkpoint_sha256": "71de37a83636283a8e25fb6e2acaf78df0e30b88bb158c95da144f3ccc56b9c0"
+}

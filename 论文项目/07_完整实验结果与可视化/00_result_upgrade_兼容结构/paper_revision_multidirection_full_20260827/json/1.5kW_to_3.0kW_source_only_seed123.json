@@ -1,0 +1,17 @@
+{
+  "direction": "1.5kW_to_3.0kW",
+  "method": "source_only",
+  "seed": 123,
+  "config": {
+    "method": "source_only"
+  },
+  "source_accuracy": 86.66666666666667,
+  "target_accuracy": 1.6993464052287581,
+  "balance_score": 3.3333333333333335,
+  "worst_domain_accuracy": 1.6993464052287581,
+  "source_validation_accuracy": null,
+  "target_validation_accuracy": null,
+  "selection_rule": "source validation only",
+  "target_labels_used_for_training": false,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_multidirection_full_20260827/models/1.5kW_to_3.0kW_source_only_seed123.pth"
+}

@@ -1,0 +1,150 @@
+{
+  "protocol": {
+    "architecture": "corrected token-level dual-view CrossViT",
+    "cross_attention": "time CLS attends all spectral patches and spectral CLS attends all time patches before pooling",
+    "input": "8192x3 normalized current plus native 3x129x125 STFT from TDMS-derived format-v2 arrays",
+    "classes": [
+      "healthy",
+      "intercoil_L1",
+      "intercoil_L2",
+      "intercoil_L3",
+      "intercoil_L4",
+      "intercoil_L5",
+      "intercoil_L6",
+      "intercoil_L7",
+      "interturn_L1",
+      "interturn_L2",
+      "interturn_L3",
+      "interturn_L4",
+      "interturn_L5",
+      "interturn_L6",
+      "interturn_L7"
+    ],
+    "directions": [
+      "1.0kW_to_1.5kW"
+    ],
+    "methods": [
+      "source_only",
+      "replay"
+    ],
+    "seeds": [
+      42
+    ],
+    "configs": {
+      "source_only": {},
+      "fine_tune": {},
+      "freeze_input": {},
+      "dann": {
+        "weight": 0.1
+      },
+      "mmd": {
+        "weight": 0.5
+      },
+      "pseudo": {
+        "threshold": 0.8
+      },
+      "lwf": {
+        "alpha": 0.5,
+        "temperature": 2.0
+      },
+      "distill": {
+        "weight": 0.2,
+        "temperature": 2.0
+      },
+      "ewc": {
+        "lambda": 10000.0
+      },
+      "replay": {
+        "weight": 1.0,
+        "ratio": "1:1"
+      }
+    },
+    "device": "cuda",
+    "arguments": {
+      "run_dir": "result_upgrade/crossvit_smoke_20260827",
+      "directions": [
+        "1.0kW_to_1.5kW"
+      ],
+      "methods": [
+        "source_only",
+        "replay"
+      ],
+      "seeds": [
+        42
+      ],
+      "max_windows": 30,
+      "dim": 32,
+      "heads": 4,
+      "depth": 1,
+      "dropout": 0.15,
+      "batch": 16,
+      "pretrain_epochs": 2,
+      "pretrain_patience": 2,
+      "adapt_epochs": 2,
+      "adapt_patience": 2,
+      "pretrain_lr": 0.0004,
+      "adapt_lr": 0.0002,
+      "fisher_samples": 8
+    },
+    "supervised_selection": "maximum validation WDA, validation mean tie-break; test after lock",
+    "unsupervised_selection": "fixed parameters and final epoch; target labels excluded from training/selection"
+  },
+  "runs": [
+    {
+      "direction": "1.0kW_to_1.5kW",
+      "source_power": "1.0kW",
+      "target_power": "1.5kW",
+      "method": "source_only",
+      "seed": 42,
+      "source_accuracy": 13.333333333333334,
+      "target_accuracy": 3.3333333333333335,
+      "balance_score": 5.333333333333334,
+      "worst_domain_accuracy": 3.3333333333333335,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_smoke_20260827/models/1.0kW_to_1.5kW_source_only_seed42.pth",
+      "checkpoint_sha256": "2598b9dec9aa6a60ff5dd614aeaad6d11cf75ac352ca40e0ff5b7ef663302743",
+      "target_labels_used_for_training": false
+    },
+    {
+      "direction": "1.0kW_to_1.5kW",
+      "source_power": "1.0kW",
+      "target_power": "1.5kW",
+      "method": "replay",
+      "seed": 42,
+      "source_accuracy": 13.333333333333334,
+      "target_accuracy": 7.777777777777778,
+      "balance_score": 9.824561403508772,
+      "worst_domain_accuracy": 7.777777777777778,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_smoke_20260827/models/1.0kW_to_1.5kW_replay_seed42.pth",
+      "checkpoint_sha256": "e649b7e8f19ed174389bbd73ab6f43d00ee284063223be4c26ae7241170870a8",
+      "target_labels_used_for_training": true
+    }
+  ],
+  "aggregated": [
+    {
+      "direction": "1.0kW_to_1.5kW",
+      "method": "source_only",
+      "n": 1,
+      "source_accuracy_mean": 13.333333333333334,
+      "source_accuracy_sd": 0.0,
+      "target_accuracy_mean": 3.3333333333333335,
+      "target_accuracy_sd": 0.0,
+      "balance_score_mean": 5.333333333333334,
+      "balance_score_sd": 0.0,
+      "worst_domain_accuracy_mean": 3.3333333333333335,
+      "worst_domain_accuracy_sd": 0.0
+    },
+    {
+      "direction": "1.0kW_to_1.5kW",
+      "method": "replay",
+      "n": 1,
+      "source_accuracy_mean": 13.333333333333334,
+      "source_accuracy_sd": 0.0,
+      "target_accuracy_mean": 7.777777777777778,
+      "target_accuracy_sd": 0.0,
+      "balance_score_mean": 9.824561403508772,
+      "balance_score_sd": 0.0,
+      "worst_domain_accuracy_mean": 7.777777777777778,
+      "worst_domain_accuracy_sd": 0.0
+    }
+  ]
+}

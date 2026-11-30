@@ -1,0 +1,14 @@
+{
+  "direction": "1.0kW_to_1.5kW",
+  "source_power": "1.0kW",
+  "target_power": "1.5kW",
+  "method": "distill",
+  "seed": 123,
+  "source_accuracy": 68.36601307189542,
+  "target_accuracy": 82.48366013071896,
+  "balance_score": 74.76421880132759,
+  "worst_domain_accuracy": 68.36601307189542,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_full_tokenresidual_20260827/models/1.0kW_to_1.5kW_distill_seed123.pth",
+  "checkpoint_sha256": "17b0cc3789c92ecf7a3f56fe254670ef4122489b914fcbe511c92b1cc7b2aa64",
+  "target_labels_used_for_training": true
+}

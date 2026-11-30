@@ -1,0 +1,14 @@
+{
+  "direction": "1.5kW_to_3.0kW",
+  "source_power": "1.5kW",
+  "target_power": "3.0kW",
+  "method": "freeze_input",
+  "seed": 42,
+  "source_accuracy": 17.647058823529413,
+  "target_accuracy": 63.66013071895425,
+  "balance_score": 27.633818800832234,
+  "worst_domain_accuracy": 17.647058823529413,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_full_tokenresidual_20260827/models/1.5kW_to_3.0kW_freeze_input_seed42.pth",
+  "checkpoint_sha256": "9b83cc0c0af093b84870b3010a36cc93b86e535ae05e34543b728af62b6a4497",
+  "target_labels_used_for_training": true
+}

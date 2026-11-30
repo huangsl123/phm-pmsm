@@ -1,0 +1,14 @@
+{
+  "direction": "1.0kW_to_1.5kW",
+  "source_power": "1.0kW",
+  "target_power": "1.5kW",
+  "method": "dann",
+  "seed": 42,
+  "source_accuracy": 73.59477124183006,
+  "target_accuracy": 6.143790849673203,
+  "balance_score": 11.340833601200043,
+  "worst_domain_accuracy": 6.143790849673203,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_full_tokenresidual_20260827/models/1.0kW_to_1.5kW_dann_seed42.pth",
+  "checkpoint_sha256": "e861e9b164b9afd68c27ad5728506e3756906042db3c1ffffab236e2cd74fe22",
+  "target_labels_used_for_training": false
+}

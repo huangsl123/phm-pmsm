@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1500" viewBox="0 0 720 1500">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#202020"/>
+    </marker>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 32px; font-weight: 700; fill: #111; }
+      .box-title { font-family: Arial, Helvetica, sans-serif; font-size: 27px; font-weight: 700; fill: #111; }
+      .body { font-family: Arial, Helvetica, sans-serif; font-size: 23px; font-weight: 400; fill: #222; }
+      .small { font-family: Arial, Helvetica, sans-serif; font-size: 21px; font-weight: 400; fill: #222; }
+      .method { font-family: Arial, Helvetica, sans-serif; font-size: 21px; font-weight: 700; fill: #174d24; }
+      .box { fill: #f8f8f8; stroke: #202020; stroke-width: 3; }
+      .accent { fill: #edf7ed; stroke: #4f8b5b; stroke-width: 3; }
+      .output { fill: #e5f3e7; stroke: #3c7749; stroke-width: 3.5; }
+      .arrow { fill: none; stroke: #202020; stroke-width: 4; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect x="18" y="18" width="684" height="1464" rx="4" fill="#fff" stroke="#202020" stroke-width="3"/>
+
+  <text x="360" y="70" text-anchor="middle" class="title">3. Source-Domain Pre-Training &amp;</text>
+  <text x="360" y="110" text-anchor="middle" class="title">Source-Retention Transfer</text>
+
+  <rect x="90" y="155" width="540" height="135" rx="20" class="box"/>
+  <text x="360" y="205" text-anchor="middle" class="box-title">Source-Domain Pre-Training</text>
+  <text x="360" y="245" text-anchor="middle" class="body">Train CrossViT using source CE</text>
+
+  <path d="M 360 290 L 360 345" class="arrow"/>
+
+  <rect x="90" y="350" width="540" height="125" rx="20" class="accent"/>
+  <text x="360" y="400" text-anchor="middle" class="box-title">Best Source-Validation Checkpoint</text>
+  <text x="360" y="440" text-anchor="middle" class="body">Locked parameters θ*</text>
+
+  <path d="M 360 475 L 360 530" class="arrow"/>
+
+  <rect x="90" y="535" width="540" height="175" rx="20" class="box"/>
+  <text x="360" y="585" text-anchor="middle" class="box-title">Prepare Transfer Model</text>
+  <text x="360" y="628" text-anchor="middle" class="body">Freeze retention reference:</text>
+  <text x="360" y="661" text-anchor="middle" class="small">teacher / Fisher / source-training samples</text>
+  <text x="360" y="695" text-anchor="middle" class="body">Initialize trainable Student from θ*</text>
+
+  <path d="M 360 710 L 360 765" class="arrow"/>
+
+  <rect x="70" y="770" width="580" height="235" rx="20" class="accent"/>
+  <text x="360" y="820" text-anchor="middle" class="box-title">Target-Domain Adaptation</text>
+  <text x="360" y="862" text-anchor="middle" class="body">Labeled target batch</text>
+  <text x="360" y="900" text-anchor="middle" class="body">Target CE + retention term</text>
+  <text x="360" y="944" text-anchor="middle" class="method">LwF  ·  Distill  ·  EWC  ·  Replay</text>
+  <text x="360" y="980" text-anchor="middle" class="small">Fine-tune / Freeze use target CE only</text>
+
+  <path d="M 360 1005 L 360 1060" class="arrow"/>
+
+  <rect x="90" y="1065" width="540" height="145" rx="20" class="box"/>
+  <text x="360" y="1117" text-anchor="middle" class="box-title">Back-Propagation</text>
+  <text x="360" y="1160" text-anchor="middle" class="body">Update permitted Student parameters only</text>
+
+  <path d="M 360 1210 L 360 1265" class="arrow"/>
+
+  <rect x="90" y="1270" width="540" height="125" rx="20" class="box"/>
+  <text x="360" y="1318" text-anchor="middle" class="box-title">Validation-Only Selection</text>
+  <text x="360" y="1358" text-anchor="middle" class="small">Lock checkpoint by validation WDA and mean accuracy</text>
+
+  <path d="M 360 1395 L 360 1430" class="arrow"/>
+
+  <rect x="115" y="1434" width="490" height="38" rx="19" class="output"/>
+  <text x="360" y="1462" text-anchor="middle" class="method">Source-Retaining Transferred Model</text>
+</svg>

@@ -1,0 +1,71 @@
+{
+  "directions": [
+    "1.0kW_to_1.5kW",
+    "1.5kW_to_3.0kW"
+  ],
+  "methods": [
+    "source_only",
+    "fine_tune",
+    "freeze_input",
+    "dann",
+    "mmd",
+    "pseudo",
+    "lwf",
+    "distill",
+    "ewc",
+    "replay"
+  ],
+  "seeds": [
+    42,
+    123
+  ],
+  "window_stride": "8192/512; maximum 256 windows per class",
+  "classes": 15,
+  "configs": {
+    "source_only": {
+      "method": "source_only"
+    },
+    "fine_tune": {
+      "method": "lwf",
+      "alpha": 0.0,
+      "temperature": 2.0
+    },
+    "freeze_input": {
+      "method": "lwf",
+      "alpha": 0.0,
+      "temperature": 2.0
+    },
+    "dann": {
+      "method": "dann",
+      "parameter": 0.1
+    },
+    "mmd": {
+      "method": "mmd",
+      "parameter": 0.5
+    },
+    "pseudo": {
+      "method": "pseudo",
+      "parameter": 0.8
+    },
+    "lwf": {
+      "method": "lwf",
+      "alpha": 0.5,
+      "temperature": 2.0
+    },
+    "distill": {
+      "method": "distill",
+      "weight": 0.2,
+      "temperature": 2.0
+    },
+    "ewc": {
+      "method": "ewc",
+      "lambda": 10000.0
+    },
+    "replay": {
+      "method": "replay",
+      "weight": 1.0
+    }
+  },
+  "selection": "source-only: source validation; supervised: source+target validation WDA; unsupervised: parameters and final epoch prelocked without target labels; tests after lock",
+  "device": "cuda"
+}

@@ -1,0 +1,19 @@
+{
+  "direction": "1.5kW_to_3.0kW",
+  "method": "distill",
+  "seed": 123,
+  "config": {
+    "method": "distill",
+    "weight": 0.2,
+    "temperature": 2.0
+  },
+  "source_accuracy": 87.18954248366013,
+  "target_accuracy": 85.09803921568627,
+  "balance_score": 86.13109583742451,
+  "worst_domain_accuracy": 85.09803921568627,
+  "source_validation_accuracy": 80.51282051282051,
+  "target_validation_accuracy": 80.51282051282051,
+  "selection_rule": "maximum validation WDA; validation mean tie-break",
+  "target_labels_used_for_training": true,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_multidirection_full_20260827/models/1.5kW_to_3.0kW_distill_seed123.pth"
+}

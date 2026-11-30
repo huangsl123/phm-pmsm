@@ -3,9 +3,7 @@ _archive_experiments/
 _archive_old_versions/
 _pending_delete_confirmed/
 
-# Trained model weights are large; publish them separately with Git LFS/releases
-*.pth
-result_upgrade/models/
+# Model weights and arrays are stored with Git LFS (see .gitattributes).
 
 # Python and editor caches
 __pycache__/
@@ -14,6 +12,9 @@ __pycache__/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Rebuilt source-derived arrays are reproducible from datasets/*.zip.
+datasets/processed_v2/**/*.npy
 
 # Common temporary files
 *.tmp

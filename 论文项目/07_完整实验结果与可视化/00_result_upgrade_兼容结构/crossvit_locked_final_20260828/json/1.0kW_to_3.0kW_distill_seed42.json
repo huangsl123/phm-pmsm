@@ -1,0 +1,11 @@
+{
+  "direction": "1.0kW_to_3.0kW",
+  "method": "distill",
+  "seed": 42,
+  "source_accuracy": 88.41423948220064,
+  "target_accuracy": 88.86731391585761,
+  "balance_score": 88.6401977430168,
+  "worst_domain_accuracy": 88.41423948220064,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_locked_final_20260828/models/1.0kW_to_3.0kW_distill_seed42.pth",
+  "checkpoint_sha256": "d069e299dda0228d039b1b8d4d0b090eb6455f4e3e86492988bcf23fe74effb6"
+}

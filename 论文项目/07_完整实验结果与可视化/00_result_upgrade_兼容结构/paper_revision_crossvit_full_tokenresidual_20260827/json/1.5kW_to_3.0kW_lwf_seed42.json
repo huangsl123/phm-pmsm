@@ -1,0 +1,14 @@
+{
+  "direction": "1.5kW_to_3.0kW",
+  "source_power": "1.5kW",
+  "target_power": "3.0kW",
+  "method": "lwf",
+  "seed": 42,
+  "source_accuracy": 24.575163398692812,
+  "target_accuracy": 32.549019607843135,
+  "balance_score": 28.005563781576704,
+  "worst_domain_accuracy": 24.575163398692812,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_full_tokenresidual_20260827/models/1.5kW_to_3.0kW_lwf_seed42.pth",
+  "checkpoint_sha256": "23069c8b0074dbeb5a0761f2cfae7d04840c5cb01e98cbb64322c3cab4524294",
+  "target_labels_used_for_training": true
+}

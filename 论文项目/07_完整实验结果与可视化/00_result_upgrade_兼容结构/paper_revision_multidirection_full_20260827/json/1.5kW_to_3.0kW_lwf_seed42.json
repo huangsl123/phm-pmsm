@@ -1,0 +1,19 @@
+{
+  "direction": "1.5kW_to_3.0kW",
+  "method": "lwf",
+  "seed": 42,
+  "config": {
+    "method": "lwf",
+    "alpha": 0.5,
+    "temperature": 2.0
+  },
+  "source_accuracy": 76.73202614379085,
+  "target_accuracy": 58.03921568627451,
+  "balance_score": 66.08927179019038,
+  "worst_domain_accuracy": 58.03921568627451,
+  "source_validation_accuracy": 68.97435897435898,
+  "target_validation_accuracy": 59.23076923076923,
+  "selection_rule": "maximum validation WDA; validation mean tie-break",
+  "target_labels_used_for_training": true,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_multidirection_full_20260827/models/1.5kW_to_3.0kW_lwf_seed42.pth"
+}

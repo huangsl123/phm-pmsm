@@ -1,0 +1,468 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{stfloats}
+\usepackage{placeins}
+\usepackage{balance}
+\usepackage{flushend}
+\usepackage{caption}
+\captionsetup[figure]{font=footnotesize,skip=2pt}
+\captionsetup[table]{font=footnotesize,skip=2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Source-Retention Transfer Learning for Cross-Capacity Stator Fault Diagnosis in Permanent-Magnet Synchronous Motors},
+  pdfauthor={Shilang Huang, Zhenning Li, Ruiguan Lin, and Ai He}
+}
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{12pt}
+\setlength{\footskip}{27pt}
+\newcommand{\phmfooterfont}{\fontsize{8pt}{9.6pt}\selectfont}
+\fancypagestyle{phmregular}{%
+  \fancyhf{}%
+  \fancyfoot[R]{\phmfooterfont 2026 Global Reliability and Prognostics and Health Management\\[-1pt](PHM-Ji'nan)}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\fancypagestyle{phmfirst}{%
+  \fancyhf{}%
+  \fancyfoot[L]{\phmfooterfont \begin{tabular}{@{}l@{}}\rule{0.43\columnwidth}{0.4pt}\\[-1pt]Supported by Grant No. 2025-JKZK-HZ-14.\end{tabular}}%
+  \fancyfoot[R]{\phmfooterfont 2026 Global Reliability and Prognostics and Health Management\\[-1pt](PHM-Ji'nan)}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.06}
+\newcommand{\algorule}{\noindent\rule{\linewidth}{0.6pt}}
+\newcommand{\kwdir}[2]{#1$\to$#2~kW}
+\newenvironment{algorithmblock}[1]{%
+  \begin{minipage}{0.98\linewidth}\algorule\vspace{2pt}
+  {\small\textbf{#1}}\par\vspace{2pt}\algorule\vspace{2pt}\footnotesize\raggedright
+}{\vspace{2pt}\algorule\end{minipage}}
+
+\title{Source-Retention Transfer Learning for Cross-Capacity Stator Fault Diagnosis in Permanent-Magnet Synchronous Motors}
+
+\author{%
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cc@{}}
+\begin{minipage}{0.45\textwidth}\centering
+\normalsize Shilang Huang\\[-0.15ex]
+\small Department of Industrial Engineering\\
+\small Tsinghua University\\
+\small Beijing 100084, China\\
+\small huangsl23@mails.tsinghua.edu.cn
+\end{minipage} &
+\begin{minipage}{0.45\textwidth}\centering
+\normalsize Zhenning Li\\[-0.15ex]
+\small Department of Industrial Engineering\\
+\small Tsinghua University\\
+\small Beijing 100084, China\\
+\small lizhenning@mail.tsinghua.edu.cn
+\end{minipage}\\[3.0em]
+\begin{minipage}{0.45\textwidth}\centering
+\normalsize Ruiguan Lin\\[-0.15ex]
+\small Department of Industrial Engineering\\
+\small Tsinghua University\\
+\small Beijing 100084, China\\
+\small linruiguan@nuaa.edu.cn
+\end{minipage} &
+\begin{minipage}{0.45\textwidth}\centering
+\normalsize Ai He\\[-0.15ex]
+\small Institute for Aero Engine\\
+\small Tsinghua University\\
+\small Beijing 100084, China\\
+\small heai@mails.tsinghua.edu.cn
+\end{minipage}
+\end{tabular*}%
+}
+
+\begin{document}
+\maketitle
+\thispagestyle{phmfirst}
+\pagestyle{phmregular}
+
+\begin{abstract}
+Fault diagnosis across permanent-magnet synchronous motor (PMSM) power ratings is challenging because rated power changes current distributions, while adaptation to a target motor can degrade source-domain performance. We develop a source-retention transfer-learning framework based on a dual-view cross-attention vision transformer (CrossViT). Raw three-phase currents and their short-time Fourier transform representations provide complementary temporal and spectral views, and the recordings are mapped to a shared 15-class space defined by fault family and bypass resistance. The shared classifier is evaluated against supervised transfer, source-retention, and unsupervised domain-adaptation baselines under a common leakage-resistant protocol. A separate validation-only study selects direction-specific distillation or replay configurations without test-set feedback. Across the unified comparison, distillation using source-training samples and experience replay provide the strongest source--target balance. The validation-selected configurations further achieve a Worst-Domain Accuracy (WDA) above 80\% in all six final runs, indicating that target adaptation can be improved while retaining source-domain fault knowledge.
+\end{abstract}
+
+\begin{IEEEkeywords}
+permanent-magnet synchronous motor, fault diagnosis, transfer learning, catastrophic forgetting, knowledge distillation, experience replay
+\end{IEEEkeywords}
+
+\section{Introduction}
+Permanent-magnet synchronous motors (PMSMs) are widely used in manufacturing, transportation, and energy-conversion systems. Stator winding faults can reduce efficiency, increase thermal stress, and cause unplanned shutdowns. Prognostics and health management (PHM) systems therefore require diagnostic models that remain reliable when equipment specifications or operating conditions change. Deep learning has improved representation learning for high-dimensional machinery signals, while recent studies have demonstrated the value of transferable representations in permanent-magnet synchronous motor diagnosis and industrial visual monitoring \cite{skowron2024pmsm,wang2024defectglm}.
+
+The assumption that the data are independent and identically distributed does not hold in many motor-diagnosis settings. In this paper, cross-capacity diagnosis refers to transfer across motor power ratings. A change in rated power alters current amplitude, harmonic structure, and the relationship between a physical bypass resistance and the reported fault percentage. Consequently, a source-trained classifier may not generalize to another power rating even when both motors have the same fault types. Transfer learning and domain adaptation can reduce this discrepancy \cite{cao2021dscnn,yang2018can,du2019hybrid,xing2023dsfan,guan2025ucmg}, but optimizing only target-domain accuracy may degrade source-domain decision boundaries.
+
+This paper treats cross-capacity diagnosis as an adaptation-and-retention problem: one deployed model must recognize the target motor without losing accuracy on the source motor. The study compares target-only fine-tuning, layer freezing, Learning without Forgetting (LwF), distillation using source-training samples, Elastic Weight Consolidation (EWC), experience replay, a Domain-Adversarial Neural Network (DANN), Maximum Mean Discrepancy (MMD), and pseudo-labeling with one shared classifier and a common split protocol.
+
+The contributions are threefold. First, we provide a leakage-resistant preprocessing and evaluation protocol that assigns classes by fault family and bypass resistance and separates time regions before window generation. Second, inspired by the class-token-based cross-attention mechanism of CrossViT \cite{chen2021crossvit}, we design temporal and spectral branches whose class tokens attend all patch tokens from the other view before pooling. Third, we implement four source-retention mechanisms, report a multi-direction full-method ablation and a semi-supervised study, and evaluate direction-specific configurations selected using validation data only.
+
+\section{Related Work}
+\subsection{Deep Learning for Fault Diagnosis}
+Convolutional and transformer-based diagnostic models can learn local transients and long-range dependencies from rotating-machinery signals. Time-frequency representations such as the short-time Fourier transform (STFT) expose harmonic and energy patterns that are difficult to identify in raw time traces. Hybrid convolution-attention models and dual-domain fusion have consequently been used for cross-domain bearing and rotating-machinery diagnosis \cite{yu2023adaptive,xing2023dsfan}. Our dual-view adaptation of CrossViT represents raw-current and STFT inputs in separate branches and exchanges information through bidirectional token-level cross-attention, thereby retaining complementary temporal and spectral evidence.
+
+\subsection{Transfer Learning and Domain Adaptation}
+Transfer learning for fault diagnosis leverages labeled source-domain data to improve performance under a shifted target condition. DANN learns domain-invariant features through a gradient-reversal domain classifier \cite{ganin2016dann}. MMD-based methods minimize a kernel discrepancy between source- and target-domain feature distributions \cite{gretton2012mmd,cao2021dscnn}, while pseudo-labeling converts confident target predictions into temporary supervision. Joint and conditional alignment can be more appropriate than marginal alignment when class-conditional distributions shift \cite{long2017jan,xiao2022njtn}. Importantly, none of these mechanisms guarantees source retention, and unlabeled marginal alignment can map target clusters to incorrect source classes.
+
+\subsection{Continual Learning and Knowledge Retention}
+Continual learning aims to acquire a new task without catastrophic forgetting. Elastic Weight Consolidation (EWC) constrains parameters according to their source-task Fisher information \cite{kirkpatrick2017ewc}; knowledge distillation transfers a teacher's softened outputs \cite{hinton2015distill}; and Learning without Forgetting (LwF) preserves old-task responses on new-task inputs without storing old samples \cite{li2018lwf}. Experience replay instead retains source examples and jointly optimizes their hard-label loss. These mechanisms are related but not interchangeable. In particular, replaying source samples is not standard LwF, and distillation on stored source inputs is not sample-free adaptation.
+
+\section{Method}
+Figure~\ref{fig:workflow} summarizes data construction, dual-view diagnosis, source pre-training, transfer, and dual-domain evaluation. The following subsections give the executable details.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_overall8_drawio_v2.png}
+\captionsetup{font=small}\caption{Overall time--frequency CrossViT and source-retention transfer pipeline; the primary \kwdir{1.0}{3.0} direction is illustrated. The encoders feed two parallel class-token cross-attention updates, followed by four-way fusion. Panel 3 shows the supervised branches and their within-run checkpoint selection; Section~III-E specifies the unsupervised baselines, and Section~IV-C describes the separate direction-specific configuration screen. Here $L_t=L_f$ is two for the unified protocol and three for the direction-specific study. CLS, MLP, MHSA, LN, and GELU denote class token, multilayer perceptron, multi-head self-attention, layer normalization, and Gaussian error linear unit.}
+\label{fig:workflow}
+\end{figure*}
+
+\subsection{Problem Definition and Dual-View Construction}
+Let $D_s=\{(x_i^s,y_i^s)\}_{i=1}^{n_s}$ and $D_t=\{(x_i^t,y_i^t)\}_{i=1}^{n_t}$ denote source and target motor domains with the same 15-class label space but different distributions. Each time view $x^{\mathrm{time}}\in\mathbb{R}^{8192\times3}$ is a 10-kHz three-phase current window. Under the unified protocol, each phase is mean-centered and normalized using one RMS factor computed jointly over the centered three-phase window; this removes common scale while retaining diagnostic phase imbalance. A Hann-window STFT (256 samples, 192-sample overlap, 256-point transform, no padding) produces $x^{\mathrm{spec}}\in\mathbb{R}^{3\times129\times125}$. Log power is clipped using the joint 1st and 99th percentiles computed across all three phases and is then mapped to $[0,1]$. Both views therefore come from the same current measurement; no vibration channel or pre-exported comma-separated-value (CSV) sample is used.
+
+The dataset contains two zero-severity (healthy) recordings per power rating, one from each fault family. Their cyclic redundancy check (CRC-32) values are identical, confirming that they are duplicate recordings of the same healthy state. The parser assigns both recordings to a single healthy class and retains only one representative recording to prevent duplicate leakage. Every nonzero class is keyed by fault family and bypass resistance: classes 1--7 are inter-coil faults at 6, 5, 4, 3, 2, 1, and 0.5~$\Omega$, and classes 8--14 are the corresponding inter-turn faults. The resulting label space contains one healthy class, seven inter-coil classes, and seven inter-turn classes. Power-rating-dependent fault percentages are not used as class identifiers.
+
+\subsection{Dual-View Shared Diagnosis Backbone}
+The classifier is shared across domains and has one 15-class head. Temporal convolution (kernel 256, stride 128, padding 64) yields 64 tokens; spectral convolution (kernel $17\times9$, stride $16\times8$, padding $4\times2$) yields $8\times16=128$. In the unified model, each 96-dimensional branch prepends a class token and uses two pre-normalized Transformer blocks with four heads, a $96\to384\to96$ feed-forward sublayer, and dropout 0.15. The two updates are computed in parallel from the same encoder outputs: temporal CLS queries all 128 spectral patches, and spectral CLS queries all 64 temporal patches. After residual addition and LayerNorm, the updated class tokens and two global patch means form a 384-dimensional feature. The head is LayerNorm--Linear $(384\to192)$--GELU--Dropout--Linear $(192\to15)$; it returns logits, and softmax gives class probabilities. Denoting the feature extractor by $g_\theta$ and classifier by $h_\theta$,
+\begin{equation}
+z=h_\theta(g_\theta(x)), \qquad p(y=c\mid x)=\operatorname{softmax}(z)_c.
+\end{equation}
+A single state dictionary and classification head are used for both domains, so source- and target-domain test accuracy always characterize the same deployed model.
+
+\subsection{Source-Domain Pre-Training}
+The source model minimizes cross-entropy (CE) with label-smoothing coefficient $\epsilon=0.05$,
+\begin{equation}
+\mathcal{L}_{s}=-\frac{1}{B_s}\sum_{i=1}^{B_s}\sum_{c=1}^{15}q_{ic}\log p_{ic}.
+\end{equation}
+AdamW uses learning rate $4\times10^{-4}$, weight decay $10^{-4}$, batch size 64, and source-validation checkpointing. The default limit is 40 epochs with patience 10. The 1.5-kW source required a convergence extension to at most 80 epochs; seed 123 used patience 25 because its validation accuracy was still improving at epoch 68. This decision used source validation only and was fixed before transfer testing. The selected source checkpoint is copied to initialize the student and a frozen teacher $f_{\theta^*}$.
+
+\begin{figure}[!t]
+\centering
+\begin{algorithmblock}{Algorithm 1: Source-Domain Pre-Training}
+\textbf{Input:} source blocks $\mathcal D_s^{tr},\mathcal D_s^{val}$; epoch limit $E_s$; patience $P_s$.\\
+\textbf{Output:} frozen teacher $f_{\theta^*}$ and initialized student.\\[0.5mm]
+1: Generate leakage-safe raw-current/STFT window pairs and labels.\\
+2: Initialize the shared 15-class CrossViT and AdamW optimizer.\\
+3: \textbf{for} epoch $e=1,\ldots,E_s$ \textbf{do}\\
+4:\quad Shuffle $\mathcal D_s^{tr}$; for each batch compute $\mathcal L_s$.\\
+5:\quad Back-propagate $\mathcal L_s$ and update all backbone/head parameters.\\
+6:\quad Evaluate $A_s^{val}$ without gradient or test-set access.\\
+7:\quad If $A_s^{val}$ improves, save $\theta_e$ and reset patience; otherwise increment it.\\
+8:\quad Stop when the no-improvement count reaches $P_s$.\\
+9: Restore the best source-validation state $\theta^*$; freeze one teacher copy and initialize the student from it.
+\end{algorithmblock}
+\caption{Source pre-training without test-set feedback.}
+\label{alg:pretrain}
+\end{figure}
+
+\subsection{Supervised Source-Retention Transfer}
+All supervised candidates use labeled target training batches. The four retention losses are implemented as mutually exclusive branches of Algorithm 2. Standard LwF uses only target inputs and minimizes a Kullback--Leibler (KL) divergence,
+\begin{equation}
+\mathcal{L}_{\mathrm{LwF}}=(1-\alpha)\mathcal{L}_{t}+\alpha T^2\mathrm{KL}
+\left(p_{\theta^*}^{T}(x_t)\Vert p_{\theta}^{T}(x_t)\right),
+\end{equation}
+with $\alpha=0.5$ and $T=2$. No source input contributes to the LwF objective; in contrast, distillation using source-training samples uses an input $x_s$ from the source training partition but not its hard label,
+\begin{equation}
+\mathcal{L}_{\mathrm{Distill}}=\mathcal{L}_{t}+\eta T^2\mathrm{KL}
+\left(p_{\theta^*}^{T}(x_s)\Vert p_{\theta}^{T}(x_s)\right),
+\end{equation}
+where $\eta=0.2$ and $T=2$. Each labeled target batch is paired with an equal-size batch sampled from the source training partition. The source loader is shuffled at every epoch, so the pairing is renewed; source hard labels are loaded for the shared batch interface but are not used by the distillation loss. Target CE is computed only on labeled target samples, and the frozen teacher produces soft targets only for the sampled source inputs. Distillation and replay both use the complete source training partition rather than a size-limited replay buffer: 179 windows per class (2685 total) under the unified protocol and 358 per class (5370 total) in the direction-specific study. EWC uses
+\begin{equation}
+\mathcal{L}_{\mathrm{EWC}}=\mathcal{L}_{t}+\frac{\lambda}{2}\sum_jF_j(\theta_j-\theta_j^*)^2,
+\end{equation}
+where the diagonal empirical Fisher $F_j$ is the mean squared per-example negative-log-likelihood gradient over source training samples and $\lambda=10{,}000$. Experience replay uses
+\begin{equation}
+\mathcal{L}_{\mathrm{Replay}}=\mathcal{L}_{t}+\gamma\mathcal{L}_{s},
+\end{equation}
+with one source batch for each target batch (1:1 replay ratio) and $\gamma=1$. Fine-tuning minimizes only $\mathcal{L}_t$. The freezing baseline also minimizes only $\mathcal{L}_t$ but freezes both temporal and spectral patch-embedding convolutions. Adaptation uses AdamW at $2\times10^{-4}$, weight decay $3\times10^{-4}$, cosine decay, at most 45 epochs, and validation patience 12. The supervised 15-class source- and target-label CE terms use $\epsilon=0.05$; the DANN domain-label CE and the pseudo-label CE terms do not use label smoothing. All training phases clip the global gradient norm at 2.0 and use bfloat16 automatic mixed precision on CUDA.
+
+\begin{figure}[!t]
+\centering
+\begin{algorithmblock}{Algorithm 2: Supervised Source-Retention Transfer}
+\textbf{Input:} $f_{\theta^*}$; labeled target loader; method $m$; optional source-training loader/Fisher.\\
+\textbf{Output:} supervised validation-locked checkpoint $\hat\theta_m$.\\[0.5mm]
+1: Set $\theta\leftarrow\theta^*$; freeze patch embeddings only when $m=\mathrm{Freeze}$.\\
+2: \textbf{for} each epoch, shuffle loaders and pair every target batch with one equal-size source batch when required.\\
+3: Compute target cross-entropy $\mathcal L_t$.\\
+4: Set $\mathcal L\leftarrow\mathcal L_t$ for Fine-tune/Freeze.\\
+5: If LwF, add target-input teacher--student KL; no source input enters this loss.\\
+6: If Distill, add source-input KL; ignore source hard labels.\\
+7: If EWC, add the source-Fisher quadratic penalty.\\
+8: If Replay, add source hard-label cross-entropy at the 1:1 batch ratio.\\
+9: Update the permitted parameters using AdamW and cosine decay.\\
+10: Evaluate $A_s^{val},A_t^{val}$ after the epoch; compute validation WDA and mean accuracy.\\
+11: Save on lexicographic improvement $(WDA,\text{mean accuracy})$ and apply validation patience.\\
+12: Restore the saved state as $\hat\theta_m$; leave both test blocks unopened.
+\end{algorithmblock}
+\caption{Mutually exclusive LwF, distillation, EWC, and replay branches.}
+\label{alg:transfer}
+\end{figure}
+
+\subsection{Domain Adaptation Candidates and Model Selection}
+DANN, MMD, and pseudo-labeling are strictly unsupervised baselines: target labels do not enter training, early stopping, or parameter selection. For DANN, the gradient-reversal coefficient follows the standard sigmoid schedule of Ganin \emph{et al.} \cite{ganin2016dann}, increasing from 0 toward 0.1, while the domain-classification CE enters the objective without an additional scalar weight. MMD uses weight 0.5 and a five-kernel radial-basis-function (RBF) mixture whose bandwidths are $0.25$, $0.5$, $1$, $2$, and $4$ times the median pairwise squared distance; pseudo-labeling uses a confidence threshold of 0.8. For run $i$, we define the equal-weight harmonic Balance Score (BS) as
+\begin{equation}
+BS_i=\frac{2A_{s,i}A_{t,i}}{A_{s,i}+A_{t,i}},
+\label{eq:balance}
+\end{equation}
+and the Worst-Domain Accuracy (WDA) as
+\begin{equation}
+WDA_i=\min\left(A_{s,i},A_{t,i}\right).
+\label{eq:wda}
+\end{equation}
+The convention is $BS_i=0$ when both accuracies are zero. The two metrics are computed separately for every seed and are then summarized as
+\begin{equation}
+\overline{M}=\frac{1}{R}\sum_{i=1}^{R}M_i,\qquad
+s_M=\sqrt{\frac{1}{R-1}\sum_{i=1}^{R}(M_i-\overline{M})^2},
+\label{eq:aggregation}
+\end{equation}
+where $M\in\{BS,WDA\}$. Thus, both metrics are computed per seed before aggregation: BS penalizes domain imbalance, and WDA is the lower accuracy. Unified and semi-supervised checkpoints maximize validation $(WDA,\text{mean accuracy})$ lexicographically; the direction-specific screen ranks candidate checkpoints by validation $(WDA,BS)$. DANN, MMD, and pseudo-labeling instead use pre-specified settings and the final adaptation epoch. Their target-validation accuracy is logged only for diagnostics and cannot alter training or selection. Test partitions are evaluated once after the applicable rule locks the model.
+
+\begin{figure}[!t]
+\centering
+\begin{algorithmblock}{Algorithm 3: Direction-Specific Configuration Selection and Testing}
+\textbf{Input:} supervised candidate set $\mathcal C_{sup}\subset\{\text{Distill, Replay}\}$; screening seed 42; final seeds $\{42,123\}$.\\
+\textbf{Output:} locked configurations, checkpoints, and test statistics.\\[0.5mm]
+1: Declare $\mathcal C_{sup}$, epoch limits, and tie-break rules before opening test blocks.\\
+2: \textbf{for} each $c\in\mathcal C_{sup}$, train with seed 42 using only training partitions.\\
+3: Retain the checkpoint from Algorithm 2 and rank configurations by validation $(WDA,BS)$.\\
+4: Lock one configuration per direction and record its checkpoint-selection rule.\\
+5: Train the locked configuration for each final seed without changing it from test feedback.\\
+6: Evaluate its source and target test partitions exactly once for each final seed.\\
+7: Compute $BS_i$ and $WDA_i$ from each seed's two test accuracies.\\
+8: Report all per-seed values, arithmetic means, and sample standard deviations; perform no test-based reselection.
+\end{algorithmblock}
+\caption{The direction-specific search applies only to supervised distillation and replay. Unsupervised baselines retain their pre-specified settings and fixed final epoch.}
+\label{alg:selection}
+\end{figure}
+
+\section{Experiments}
+\subsection{Dataset and Experimental Settings}
+Experiments use the public dataset formally titled \emph{Vibration and Current Dataset of Three-Phase Permanent Magnet Synchronous Motors with Stator Faults}, released by Jung \emph{et al.}, documented in \emph{Data in Brief}, and archived as Mendeley Data version 5 \cite{jung2023data,jung2022mendeley}. It contains 1.0, 1.5, and 3.0~kW motors at 3000 revolutions per minute (RPM) under the same nominal load, with three-phase current sampled at 100~kHz for 120.0--149.3~s per condition. We read current directly from the Technical Data Management Streaming (TDMS) recordings and apply a polyphase finite-impulse-response anti-aliasing filter before resampling to 10~kHz; pre-exported CSV samples are not model inputs. Table~\ref{tab:dataset} summarizes the dataset and evaluation settings.
+
+Each class recording is chronologically partitioned before windowing into the first 70\% for training, the next 20\% for testing, and the final 10\% for validation. An 8192-sample guard is removed on each side of both internal boundaries. Windows of length 8192 and stride 512 are generated only inside a region, and at most 256 uniformly spaced windows per class are retained. Therefore, high within-partition overlap does not create identical or overlapping windows across training, test, and validation sets. For the unified ablation, normalization is performed independently inside each window without fitting validation or test statistics.
+
+Throughout, $x\pm y$ is the arithmetic mean and sample standard deviation over seeds 42 and 123. It describes stochastic run-to-run variability, not a confidence interval or measurement tolerance; two seeds provide only a weak variability estimate.
+
+The primary direction is \kwdir{1.0}{3.0}. Every reported configuration in the unified ablation and semi-supervised study is run with seeds 42 and 123. Supervised configurations use all target training labels; unsupervised baselines use none. Semi-supervised experiments use class-balanced fractions of the target training labels. For the additional \kwdir{1.0}{1.5} and \kwdir{1.5}{3.0} evaluations, the nine transfer methods and the source-only baseline reuse the architecture, adaptation schedule, selection rule, and method-specific hyperparameters fixed on the primary direction; only the source pre-training convergence extension described above is validation-driven. A separate direction-specific search screens candidate configurations with seed 42 only; after one configuration is selected per direction, its final results are obtained with seeds 42 and 123.
+
+\noindent\parbox{\columnwidth}{Test performance is never used for transfer-configuration selection.}
+
+\begin{table}[!t]
+\caption{Dataset and Evaluation Settings}
+\label{tab:dataset}
+\centering
+\footnotesize
+\begin{tabular}{L{2.45cm} L{4.85cm}}
+\toprule
+Item & Setting \\
+\midrule
+Signal & Three-phase current from raw TDMS \\
+Power ratings & 1.0, 1.5, and 3.0~kW \\
+Classes & 15: healthy + 7 inter-coil + 7 inter-turn \\
+Class key & Merged healthy baseline; otherwise fault family + bypass resistance \\
+Resampling & 100~kHz to 10~kHz with anti-alias filter \\
+Unified ablation & 8192/512; max. 256/class; window RMS; 96-D/2-layer/4-head; dropout 0.15 \\
+Chronological split & 70\% train / 20\% test / 10\% validation \\
+Direction-specific study & 8192/512; max. 512/class; train-RMS; 192-D/3-layer/6-head; dropout 0.10; batch 48 \\
+Selection & Supervised checkpoint: validation (WDA, mean); direction-specific configuration: validation (WDA, BS) \\
+Repeats & Reported results: seeds 42 and 123; sample standard deviation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Overall Quantitative Results}
+Table~\ref{tab:ablation} reports the complete primary-direction ablation under the unified 15-class CrossViT protocol. The source-only baseline achieves only $3.46\%$ target-domain test accuracy. Fine-tuning and freezing improve target-domain performance but reduce source retention. DANN, MMD, and pseudo-labeling do not recover the target class correspondence, showing that marginal alignment alone is insufficient here.
+
+\begin{table*}[!t]
+\caption{Complete \kwdir{1.0}{3.0} Ablation Under Unified Settings. Bold marks the highest mean among supervised methods in each metric column.}
+\label{tab:ablation}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{L{2.2cm} C{1.35cm} C{2.0cm} C{2.0cm} C{1.75cm} C{1.75cm} L{3.55cm}}
+\toprule
+Method & Target labels & Source test acc. (\%) & Target test acc. (\%) & BS (\%) & WDA (\%) & Fixed setting \\
+\midrule
+Source-only & 0\% & $69.22\pm3.05$ & $3.46\pm3.79$ & $6.43\pm6.90$ & $3.46\pm3.79$ & No adaptation \\
+Fine-tune & 100\% & $37.19\pm9.15$ & $55.23\pm7.67$ & $44.39\pm9.03$ & $37.19\pm9.15$ & Target CE only \\
+Freeze & 100\% & $52.81\pm4.25$ & $60.26\pm21.07$ & $55.77\pm11.73$ & $50.59\pm7.39$ & Both patch embeddings frozen \\
+DANN & 0\% & $70.46\pm1.85$ & $2.61\pm0.55$ & $5.04\pm1.03$ & $2.61\pm0.55$ & GRL schedule: 0 to 0.1 \\
+MMD & 0\% & $69.15\pm5.18$ & $3.27\pm1.48$ & $6.22\pm2.72$ & $3.27\pm1.48$ & RBF-MMD weight 0.5 \\
+Pseudo-label & 0\% & $70.39\pm1.39$ & $6.67\pm0.00$ & $12.18\pm0.02$ & $6.67\pm0.00$ & Confidence 0.8 \\
+LwF & 100\% & $42.48\pm22.55$ & $57.39\pm9.61$ & $47.99\pm18.64$ & $42.48\pm22.55$ & $\alpha=0.5$, $T=2$ \\
+Distill & 100\% & $68.43\pm2.31$ & $\mathbf{81.57\pm9.24}$ & $\mathbf{74.37\pm5.22}$ & $68.43\pm2.31$ & $\eta=0.2$, $T=2$ \\
+EWC & 100\% & $57.78\pm2.40$ & $65.62\pm0.00$ & $61.44\pm1.36$ & $57.78\pm2.40$ & $\lambda=10{,}000$ \\
+Replay & 100\% & $\mathbf{69.87\pm2.68}$ & $76.01\pm7.30$ & $72.78\pm4.81$ & $\mathbf{69.87\pm2.68}$ & 1:1 batches, $\gamma=1$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Distillation has the best harmonic score, whereas replay has the best WDA and the best source retention among the supervised methods. Neither exceeds 70\% mean WDA on the primary direction, and the sizable standard deviations show seed sensitivity. LwF performs worse because the source teacher's outputs on shifted target inputs are unreliable. Distillation instead queries the teacher on stored source inputs, where its soft decisions are meaningful. Figure~\ref{fig:ablation} visualizes this comparison.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig_crossvit_primary_ablation.pdf}
+\caption{Source- and target-domain test accuracy for the complete primary-direction ablation. Error bars are sample standard deviations over seeds 42 and 123.}
+\label{fig:ablation}
+\end{figure*}
+
+The semi-supervised study in Table~\ref{tab:semi} separates the effect of labeled target samples from unlabeled target inputs. Both ``Labeled only'' and FixMatch optimize source CE plus labeled-target CE; FixMatch additionally uses unlabeled target examples. The FixMatch-style baseline \cite{sohn2020fixmatch} applies confidence-thresholded pseudo-labeling across weak and strong augmentations. Our signal-domain implementation generates pseudo-labels with an exponential-moving-average teacher (decay $0.995$) on the weak view and trains the student on the strong view. Weak augmentation adds Gaussian noise with standard deviations $0.01$ (time) and $0.008$ (spectral); strong augmentation raises these to $0.04$ and $0.025$ and additionally zeroes each time step with probability $0.05$, and all frequencies of one phase at a given frame with probability $0.05$. The unsupervised loss is ramped linearly over ten epochs at a confidence threshold of $0.95$. It helps when 5\% and 20\% of the target training labels are available but is worse at 10\%, 30\%, and 40\%; its improvement is therefore neither monotonic nor robust. Both methods first exceed 70\% mean WDA when 20\% of the target training labels are available. Figure~\ref{fig:semi} plots the corresponding BS and WDA curves.
+
+\begin{table*}[!t]
+\caption{Semi-Supervised \kwdir{1.0}{3.0} Results}
+\label{tab:semi}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{C{1.0cm} L{2.2cm} C{2.5cm} C{2.5cm} C{2.5cm} C{2.5cm}}
+\toprule
+Labels & Method & Source test acc. (\%) & Target test acc. (\%) & BS (\%) & WDA (\%) \\
+\midrule
+5\% & Labeled only & $67.65\pm4.90$ & $48.95\pm7.49$ & $56.76\pm6.77$ & $48.95\pm7.49$ \\
+5\% & FixMatch & $70.59\pm4.25$ & $50.98\pm6.29$ & $59.17\pm5.74$ & $50.98\pm6.29$ \\
+10\% & Labeled only & $68.82\pm3.79$ & $65.49\pm6.84$ & $67.09\pm5.40$ & $65.49\pm6.84$ \\
+10\% & FixMatch & $70.92\pm4.90$ & $63.14\pm5.73$ & $66.80\pm5.38$ & $63.14\pm5.73$ \\
+20\% & Labeled only & $72.03\pm3.14$ & $71.50\pm1.66$ & $71.76\pm2.40$ & $71.24\pm2.03$ \\
+20\% & FixMatch & $72.22\pm3.24$ & $74.31\pm4.53$ & $73.25\pm3.86$ & $72.22\pm3.24$ \\
+30\% & Labeled only & $71.44\pm5.45$ & $77.19\pm0.28$ & $74.14\pm2.82$ & $71.44\pm5.45$ \\
+30\% & FixMatch & $69.87\pm2.87$ & $75.36\pm0.28$ & $72.49\pm1.42$ & $69.87\pm2.87$ \\
+40\% & Labeled only & $71.70\pm4.34$ & $78.43\pm1.29$ & $74.86\pm1.78$ & $71.70\pm4.34$ \\
+40\% & FixMatch & $67.65\pm5.64$ & $68.37\pm7.76$ & $68.00\pm6.69$ & $67.25\pm6.19$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_crossvit_semisupervised.pdf}
+\caption{CrossViT semi-supervised results. BS and WDA are computed per seed before aggregation; error bars denote sample standard deviations.}
+\label{fig:semi}
+\end{figure*}
+
+Table~\ref{tab:directions} addresses capacity-direction coverage through a full method-by-direction ablation. The source-only baseline, DANN, MMD, and pseudo-labeling remain ineffective in the target domain. For \kwdir{1.0}{1.5}, distillation and replay both exceed 70\% WDA, with replay marginally higher. The \kwdir{1.5}{3.0} direction is harder: distillation has the highest WDA ($68.56\%$), whereas replay has the highest BS ($72.71\%$) but only $59.61\%$ target-domain test accuracy. Therefore, no single configuration exceeded 70\% in both domains simultaneously in all three transfer directions. Figure~\ref{fig:directions} visualizes this method-by-direction comparison.
+
+\begin{table*}[!t]
+\caption{Nine Transfer Methods and One Source-Only Baseline in Two Additional Directions. Bold marks the highest mean among supervised methods within each direction and metric column.}
+\label{tab:directions}
+\centering
+\footnotesize
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{L{1.55cm} L{1.75cm} C{2.35cm} C{2.35cm} C{2.35cm} C{2.35cm}}
+\toprule
+Direction & Method & Source test acc. (\%) & Target test acc. (\%) & BS (\%) & WDA (\%) \\
+\midrule
+\kwdir{1.0}{1.5} & Source-only & $69.22\pm3.05$ & $5.69\pm1.39$ & $10.49\pm2.40$ & $5.69\pm1.39$ \\
+ & Fine-tune & $41.63\pm0.46$ & $59.93\pm21.17$ & $48.42\pm7.59$ & $41.63\pm0.46$ \\
+ & Freeze & $47.19\pm1.66$ & $72.61\pm2.50$ & $57.20\pm2.00$ & $47.19\pm1.66$ \\
+ & DANN & $70.13\pm4.90$ & $3.40\pm3.88$ & $6.32\pm7.10$ & $3.40\pm3.88$ \\
+ & MMD & $70.39\pm4.34$ & $6.34\pm1.94$ & $11.61\pm3.33$ & $6.34\pm1.94$ \\
+ & Pseudo-label & $69.93\pm3.33$ & $4.77\pm2.68$ & $8.86\pm4.73$ & $4.77\pm2.68$ \\
+ & LwF & $35.10\pm0.83$ & $71.76\pm7.21$ & $47.06\pm0.81$ & $35.10\pm0.83$ \\
+ & Distill & $70.33\pm2.77$ & $\mathbf{83.73\pm1.76}$ & $76.44\pm2.37$ & $70.33\pm2.77$ \\
+ & EWC & $65.10\pm0.55$ & $75.56\pm8.13$ & $69.85\pm3.81$ & $65.10\pm0.55$ \\
+ & Replay & $\mathbf{70.46\pm0.74}$ & $83.66\pm3.33$ & $\mathbf{76.49\pm1.83}$ & $\mathbf{70.46\pm0.74}$ \\
+\midrule
+\kwdir{1.5}{3.0} & Source-only & $77.78\pm3.51$ & $5.88\pm2.96$ & $10.83\pm5.08$ & $5.88\pm2.96$ \\
+ & Fine-tune & $19.28\pm0.83$ & $45.69\pm13.59$ & $26.78\pm1.64$ & $19.28\pm0.83$ \\
+ & Freeze & $18.17\pm1.66$ & $35.75\pm17.65$ & $23.63\pm5.64$ & $18.17\pm1.66$ \\
+ & DANN & $93.99\pm1.11$ & $7.25\pm0.83$ & $13.47\pm1.45$ & $7.25\pm0.83$ \\
+ & MMD & $93.53\pm1.20$ & $0.52\pm0.18$ & $1.04\pm0.37$ & $0.52\pm0.18$ \\
+ & Pseudo-label & $93.86\pm2.03$ & $3.33\pm4.71$ & $6.23\pm8.81$ & $3.33\pm4.71$ \\
+ & LwF & $22.81\pm2.50$ & $28.89\pm5.18$ & $25.48\pm3.58$ & $22.81\pm2.50$ \\
+ & Distill & $71.96\pm7.30$ & $\mathbf{69.08\pm1.76}$ & $70.44\pm4.42$ & $\mathbf{68.56\pm2.50}$ \\
+ & EWC & $35.10\pm4.16$ & $45.23\pm10.91$ & $38.89\pm1.58$ & $34.84\pm3.79$ \\
+ & Replay & $\mathbf{93.20\pm1.11}$ & $59.61\pm0.00$ & $\mathbf{72.71\pm0.34}$ & $59.61\pm0.00$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_crossvit_all_directions.pdf}
+\caption{CrossViT comparison across all three transfer directions. BS and WDA are computed per seed before aggregation; error bars denote sample standard deviations over seeds 42 and 123.}
+\label{fig:directions}
+\end{figure*}
+
+
+\subsection{Direction-Specific Configuration Selection}
+Tables~\ref{tab:ablation} and~\ref{tab:directions} support direct method comparisons because all entries use the unified protocol. Table~\ref{tab:tuned} is a separate deployment-oriented study and is not directly comparable because its window cap, normalization, and backbone differ. Seed 42 screens learning rate, retention weight, and distillation temperature on validation data; the selected configuration is then run with seeds 42 and 123. This study uses at most 512 windows per class, a training-partition RMS fixed separately for each power rating, and a 192-dimensional CrossViT with three layers, six heads, dropout 0.10, and batch size 48. Source pre-training uses learning rate $3\times10^{-4}$, at most 90 epochs, and patience 20. Adaptation uses 35 epochs and patience 10, except the validation-only \kwdir{1.0}{1.5} refinement uses 55 epochs and patience 15. The selected settings are Distill ($10^{-4}$, $\eta=0.1$, $T=4$) for \kwdir{1.0}{3.0}; Replay ($2.5\times10^{-4}$, $\gamma=1$) for \kwdir{1.0}{1.5}; and Replay ($10^{-4}$, $\gamma=4$) for \kwdir{1.5}{3.0}.
+
+\begin{table*}[!t]
+\caption{Separate Direction-Specific Study After Configuration Selection Using Validation Data Only}
+\label{tab:tuned}
+\centering\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{L{2.0cm} L{1.8cm} C{2.2cm} C{2.2cm} C{2.0cm} C{2.0cm}}
+\toprule
+Direction & Strategy & Source test acc. (\%) & Target test acc. (\%) & BS (\%) & WDA (\%)\\
+\midrule
+\kwdir{1.0}{3.0} & Distill & $84.69\pm5.26$ & $89.45\pm0.82$ & $86.95\pm2.39$ & $84.69\pm5.26$\\
+\kwdir{1.0}{1.5} & Replay & $85.83\pm1.83$ & $89.94\pm1.78$ & $87.81\pm0.11$ & $85.83\pm1.83$\\
+\kwdir{1.5}{3.0} & Replay & $92.59\pm1.60$ & $84.72\pm3.39$ & $88.48\pm2.58$ & $84.72\pm3.39$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+For \kwdir{1.0}{3.0}, seed 42 gives $A_s=88.41\%$ and $A_t=88.87\%$, hence $BS=2(88.41)(88.87)/(88.41+88.87)=88.64\%$ and $WDA=88.41\%$. Seed 123 gives $BS=85.26\%$ and $WDA=80.97\%$. BS is therefore aggregated as $(88.64+85.26)/2=86.95\%$, with sample standard deviation $2.39\%$. This per-seed order is used for every reported BS and WDA. Across the six final runs, the minimum WDA is $80.97\%$.
+
+\subsection{Visualization Analysis}
+Figure~\ref{fig:confusion} presents pooled source- and target-domain confusion matrices for all three validation-selected configurations. Panels (a) and (d) show \kwdir{1.0}{3.0} distillation; panels (b) and (e) show \kwdir{1.0}{1.5} replay; and panels (c) and (f) show \kwdir{1.5}{3.0} replay. Each matrix pools seeds 42 and 123, contains 206 test predictions per true class, and is normalized independently by row. The direction-specific errors include adjacent-severity confusions and several larger source- or target-specific shifts. Reporting both domains makes source retention and target adaptation visible separately.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_crossvit_all_directions_confusion.pdf}
+\caption{Pooled row-normalized source- and target-domain test confusion matrices across two seeds. Each row contains 206 predictions. H denotes healthy; IC and IT denote inter-coil and inter-turn faults; suffixes give bypass resistance in ohms.}
+\label{fig:confusion}
+\end{figure*}
+
+The experiments have two important limitations. First, each capacity--class pair contains one long recording, so time-region isolation prevents direct window overlap but cannot replace testing on independent motors, acquisition days, or repeated fault installations. Second, two seeds allow limited repeatability assessment but provide only a weak estimate of variability. The numerical results should therefore be interpreted as controlled within-record transfer evidence rather than a complete deployment guarantee.
+
+\par\noindent\begin{minipage}{\columnwidth}
+\section{Conclusion}
+This paper develops a source-retention CrossViT framework for cross-capacity stator-fault diagnosis. Its leakage-resistant pipeline and shared temporal--spectral backbone evaluate target adaptation and source retention in one deployed model. Distillation using source-training samples and experience replay provide the most consistent dual-domain tradeoffs under the unified protocol, while the validation-selected study shows the potential benefit of direction-specific configurations. These findings remain limited to controlled time regions from one recording per power-rating--class condition. Future work will evaluate independent motors, repeated fault installations, acquisition dates, loads, speeds, and noise; use additional seeds and uncertainty analysis; and investigate capacity-agnostic selection, class-conditional adaptation, memory-efficient rehearsal, and online adaptation with explicit forgetting constraints.
+\end{minipage}
+
+\FloatBarrier
+\par\noindent\begin{minipage}{\columnwidth}
+\section*{Acknowledgment}
+Supported by Grant No. 2025-JKZK-HZ-14. AI-assisted tools were used for language polishing, formatting, and code review; the authors remain responsible for the work.
+\end{minipage}
+
+\raggedend
+\begin{thebibliography}{00}
+\bibitem{skowron2024pmsm} M. Skowron, ``Transfer learning-based fault detection system of permanent magnet synchronous motors,'' \emph{IEEE Access}, vol. 12, pp. 135372--135389, 2024, doi: 10.1109/ACCESS.2024.3463970.
+\bibitem{wang2024defectglm} H. Wang, C. Li, and Y.-F. Li, ``Large-scale visual language model boosted by contrast domain adaptation for intelligent industrial visual monitoring,'' \emph{IEEE Transactions on Industrial Informatics}, vol. 20, no. 12, pp. 14114--14123, 2024, doi: 10.1109/TII.2024.3441638.
+\bibitem{cao2021dscnn} H. Cao, H. Shao, M. Xia, W. Luo, F. Zhu, and D. Su, ``Unsupervised domain-shared convolutional neural network for bearing fault transfer diagnosis,'' in \emph{Proc. ICCSE}, 2021, pp. 216--221, doi: 10.1109/ICCSE51940.2021.9569672.
+\bibitem{yang2018can} B. Yang, Y. Lei, F. Jia, and S. Xing, ``A transfer learning method for intelligent fault diagnosis from laboratory machines to real-case machines,'' in \emph{Proc. SDPC}, 2018, pp. 35--40, doi: 10.1109/SDPC.2018.8664814.
+\bibitem{du2019hybrid} Z. Du, B. Yang, Y. Lei, X. Li, and N. Li, ``A hybrid transfer learning method for fault diagnosis of machinery under variable operating conditions,'' in \emph{Proc. PHM-Qingdao}, 2019, pp. 543--547, doi: 10.1109/PHM-Qingdao46334.2019.8942974.
+\bibitem{xing2023dsfan} S. Xing, J. Wang, B. Han, Z. Zhang, X. Jiang, H. Ma, X. Zhang, and H. Shao, ``Dual-domain signal fusion adversarial network based Vision Transformer for cross-domain fault diagnosis,'' in \emph{Proc. Global Rel. Prognostics Health Manage. Conf. (PHM-Hangzhou)}, 2023, pp. 288--292, doi: 10.1109/PHM-Hangzhou58797.2023.10482802.
+\bibitem{guan2025ucmg} R. Guan and Q. Lv, ``U-CMG: U-shaped cross-domain control moment gyroscope bearing fault diagnosis method,'' in \emph{Proc. CAIT}, 2025, pp. 21--26, doi: 10.1109/CAIT68620.2025.11424730.
+\bibitem{chen2021crossvit} C.-F. R. Chen, Q. Fan, and R. Panda, ``CrossViT: Cross-attention multi-scale Vision Transformer for image classification,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, 2021, pp. 357--366, doi: 10.1109/ICCV48922.2021.00041.
+\bibitem{yu2023adaptive} X. Yu, Y. Wang, Z. Liang, H. Shao, K. Yu, and W. Yu, ``An adaptive domain adaptation method for rolling bearings' fault diagnosis fusing deep convolution and self-attention networks,'' \emph{IEEE Transactions on Instrumentation and Measurement}, vol. 72, pp. 1--14, 2023, Art. no. 3509814, doi: 10.1109/TIM.2023.3246494.
+\bibitem{ganin2016dann} Y. Ganin \emph{et al.}, ``Domain-adversarial training of neural networks,'' \emph{Journal of Machine Learning Research}, vol. 17, no. 59, pp. 1--35, 2016.
+\bibitem{gretton2012mmd} A. Gretton, K. M. Borgwardt, M. J. Rasch, B. Sch{\"o}lkopf, and A. Smola, ``A kernel two-sample test,'' \emph{Journal of Machine Learning Research}, vol. 13, no. 25, pp. 723--773, 2012.
+\bibitem{long2017jan} M. Long, H. Zhu, J. Wang, and M. I. Jordan, ``Deep transfer learning with joint adaptation networks,'' in \emph{Proc. 34th Int. Conf. Mach. Learn. (ICML)}, vol. 70, 2017, pp. 2208--2217.
+\bibitem{xiao2022njtn} Y. Xiao, H. Shao, S. Han, Z. Huo, and J. Wan, ``Novel joint transfer network for unsupervised bearing fault diagnosis from simulation domain to experimental domain,'' \emph{IEEE/ASME Transactions on Mechatronics}, vol. 27, no. 6, pp. 5254--5263, 2022, doi: 10.1109/TMECH.2022.3177174.
+\bibitem{kirkpatrick2017ewc} J. Kirkpatrick \emph{et al.}, ``Overcoming catastrophic forgetting in neural networks,'' \emph{Proceedings of the National Academy of Sciences}, vol. 114, no. 13, pp. 3521--3526, 2017, doi: 10.1073/pnas.1611835114.
+\bibitem{hinton2015distill} G. Hinton, O. Vinyals, and J. Dean, ``Distilling the knowledge in a neural network,'' arXiv:1503.02531, 2015.
+\bibitem{li2018lwf} Z. Li and D. Hoiem, ``Learning without forgetting,'' \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, vol. 40, no. 12, pp. 2935--2947, 2018, doi: 10.1109/TPAMI.2017.2773081.
+\bibitem{jung2023data} W. Jung, S. H. Yun, Y. S. Lim, S. Cheong, and Y. H. Park, ``Vibration and current dataset of three-phase permanent magnet synchronous motors with stator faults,'' \emph{Data in Brief}, vol. 47, Art. no. 108952, 2023, doi: 10.1016/j.dib.2023.108952.
+\bibitem{jung2022mendeley} W. Jung, S. H. Yun, Y. S. Lim, S. Cheong, and Y. H. Park, ``Vibration and current dataset of three-phase permanent magnet synchronous motors with stator faults,'' Mendeley Data, ver. 5, 2022, doi: 10.17632/rgn5brrgrn.5.
+\bibitem{sohn2020fixmatch} K. Sohn \emph{et al.}, ``FixMatch: Simplifying semi-supervised learning with consistency and confidence,'' in \emph{Advances in Neural Information Processing Systems}, vol. 33, 2020, pp. 596--608.
+\end{thebibliography}
+
+\end{document}

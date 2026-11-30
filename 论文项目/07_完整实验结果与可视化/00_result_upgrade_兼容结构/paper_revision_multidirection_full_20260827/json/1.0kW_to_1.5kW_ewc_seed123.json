@@ -1,0 +1,18 @@
+{
+  "direction": "1.0kW_to_1.5kW",
+  "method": "ewc",
+  "seed": 123,
+  "config": {
+    "method": "ewc",
+    "lambda": 10000.0
+  },
+  "source_accuracy": 55.947712418300654,
+  "target_accuracy": 81.69934640522875,
+  "balance_score": 66.41466336455443,
+  "worst_domain_accuracy": 55.947712418300654,
+  "source_validation_accuracy": 57.17948717948718,
+  "target_validation_accuracy": 75.64102564102564,
+  "selection_rule": "maximum validation WDA; validation mean tie-break",
+  "target_labels_used_for_training": true,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_multidirection_full_20260827/models/1.0kW_to_1.5kW_ewc_seed123.pth"
+}

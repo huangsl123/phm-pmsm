@@ -1,0 +1,14 @@
+{
+  "direction": "1.0kW_to_1.5kW",
+  "source_power": "1.0kW",
+  "target_power": "1.5kW",
+  "method": "lwf",
+  "seed": 123,
+  "source_accuracy": 34.509803921568626,
+  "target_accuracy": 76.86274509803921,
+  "balance_score": 47.6332504832919,
+  "worst_domain_accuracy": 34.509803921568626,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_full_tokenresidual_20260827/models/1.0kW_to_1.5kW_lwf_seed123.pth",
+  "checkpoint_sha256": "85f8ddbf3528168f3aaf4f7a23221b4d9d3f9f15ebb8e8c763aacb985516860c",
+  "target_labels_used_for_training": true
+}

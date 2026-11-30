@@ -1,0 +1,10 @@
+{
+  "method": "fine_tune",
+  "seed": 42,
+  "source_accuracy": 55.032679738562095,
+  "target_accuracy": 47.450980392156865,
+  "source_validation_accuracy": 55.8974358974359,
+  "target_validation_accuracy": 45.8974358974359,
+  "validation_worst_domain": 45.8974358974359,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_baselines_20260827/models/fine_tune_seed42.pth"
+}

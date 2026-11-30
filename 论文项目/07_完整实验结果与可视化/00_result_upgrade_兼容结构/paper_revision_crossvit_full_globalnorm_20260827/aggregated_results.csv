@@ -1,0 +1,3 @@
+direction,method,n,source_accuracy_mean,source_accuracy_sd,target_accuracy_mean,target_accuracy_sd,balance_score_mean,balance_score_sd,worst_domain_accuracy_mean,worst_domain_accuracy_sd
+1.0kW_to_3.0kW,source_only,1,65.7516339869281,0.0,7.973856209150327,0.0,14.222871181569555,0.0,7.973856209150327,0.0
+1.0kW_to_3.0kW,replay,1,66.66666666666667,0.0,83.26797385620915,0.0,74.04824179017727,0.0,66.66666666666667,0.0

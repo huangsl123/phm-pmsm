@@ -1,0 +1,14 @@
+{
+  "direction": "1.5kW_to_3.0kW",
+  "seed": 42,
+  "method": "distill",
+  "lr": 0.0003,
+  "weight": 0.3,
+  "temperature": 2.0,
+  "source_val_accuracy": 85.09803921568627,
+  "target_val_accuracy": 79.47712418300654,
+  "balance_score": 82.19159307885188,
+  "worst_domain_accuracy": 79.47712418300654,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/search_models/1.5kW_to_3.0kW_distill_lr3em04_w0.3_t2_seed42.pth",
+  "checkpoint_sha256": "77fd227d9c2254f940d08cd218472c877c7ff6174e9a1e20fdd17a17debff2ad"
+}

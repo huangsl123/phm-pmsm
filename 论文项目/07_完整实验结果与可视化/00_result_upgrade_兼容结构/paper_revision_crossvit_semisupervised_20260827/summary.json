@@ -1,0 +1,3301 @@
+{
+  "protocol": {
+    "architecture": "CorrectedCrossViT",
+    "direction": "1.0kW_to_3.0kW",
+    "fractions": [
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "methods": [
+      "labeled_only",
+      "fixmatch"
+    ],
+    "fixmatch_threshold": 0.95,
+    "target_validation_selection": "WDA"
+  },
+  "runs": [
+    {
+      "fraction": 0.05,
+      "method": "labeled_only",
+      "seed": 42,
+      "target_labels_exposed": 135,
+      "source_accuracy": 71.11111111111111,
+      "target_accuracy": 54.248366013071895,
+      "balance_score": 61.54559147259877,
+      "worst_domain_accuracy": 54.248366013071895,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f05_labeled_only_seed42.pth",
+      "checkpoint_sha256": "f84a6344f63c436543d786a374adb982e0e545ccb0e73091668d5329c1d39539",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 27,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 28,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 29,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 30,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 31,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 32,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 33,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 34,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 35,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 36,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 37,
+          "coverage": 0.0
+        }
+      ]
+    },
+    {
+      "fraction": 0.05,
+      "method": "labeled_only",
+      "seed": 123,
+      "target_labels_exposed": 135,
+      "source_accuracy": 64.18300653594771,
+      "target_accuracy": 43.66013071895425,
+      "balance_score": 51.968785898197666,
+      "worst_domain_accuracy": 43.66013071895425,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f05_labeled_only_seed123.pth",
+      "checkpoint_sha256": "202c3f8a2774c85fb1494263790bcde8978d28a634fe2e47f219c2f1ae251a67",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 27,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 28,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 29,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 30,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 31,
+          "coverage": 0.0
+        }
+      ]
+    },
+    {
+      "fraction": 0.05,
+      "method": "fixmatch",
+      "seed": 42,
+      "target_labels_exposed": 135,
+      "source_accuracy": 73.59477124183006,
+      "target_accuracy": 55.42483660130719,
+      "balance_score": 63.23036070220051,
+      "worst_domain_accuracy": 55.42483660130719,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f05_fixmatch_seed42.pth",
+      "checkpoint_sha256": "fa74482293741950057cb53759ed06adf7a05ead9325449a41be9fcbc9dd71a4",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.00040064102564102563
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.00040064102564102563
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.005208333333333333
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.013621794871794872
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.03766025641025641
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.0765224358974359
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.11137820512820513
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.14583333333333334
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.1830929487179487
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.2219551282051282
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.27323717948717946
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.31810897435897434
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.374599358974359
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.4166666666666667
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.45552884615384615
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.49278846153846156
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.5132211538461539
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.5396634615384616
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.5540865384615384
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.5717147435897436
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.5745192307692307
+        },
+        {
+          "epoch": 27,
+          "coverage": 0.5853365384615384
+        },
+        {
+          "epoch": 28,
+          "coverage": 0.6001602564102564
+        },
+        {
+          "epoch": 29,
+          "coverage": 0.6025641025641025
+        },
+        {
+          "epoch": 30,
+          "coverage": 0.6113782051282052
+        },
+        {
+          "epoch": 31,
+          "coverage": 0.6189903846153846
+        },
+        {
+          "epoch": 32,
+          "coverage": 0.6262019230769231
+        },
+        {
+          "epoch": 33,
+          "coverage": 0.6270032051282052
+        },
+        {
+          "epoch": 34,
+          "coverage": 0.6326121794871795
+        },
+        {
+          "epoch": 35,
+          "coverage": 0.6334134615384616
+        },
+        {
+          "epoch": 36,
+          "coverage": 0.6434294871794872
+        },
+        {
+          "epoch": 37,
+          "coverage": 0.6486378205128205
+        },
+        {
+          "epoch": 38,
+          "coverage": 0.6534455128205128
+        },
+        {
+          "epoch": 39,
+          "coverage": 0.6606570512820513
+        },
+        {
+          "epoch": 40,
+          "coverage": 0.6682692307692307
+        },
+        {
+          "epoch": 41,
+          "coverage": 0.6690705128205128
+        },
+        {
+          "epoch": 42,
+          "coverage": 0.6730769230769231
+        },
+        {
+          "epoch": 43,
+          "coverage": 0.6786858974358975
+        },
+        {
+          "epoch": 44,
+          "coverage": 0.6770833333333334
+        },
+        {
+          "epoch": 45,
+          "coverage": 0.6842948717948718
+        }
+      ]
+    },
+    {
+      "fraction": 0.05,
+      "method": "fixmatch",
+      "seed": 123,
+      "target_labels_exposed": 135,
+      "source_accuracy": 67.58169934640523,
+      "target_accuracy": 46.5359477124183,
+      "balance_score": 55.118178619290404,
+      "worst_domain_accuracy": 46.5359477124183,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f05_fixmatch_seed123.pth",
+      "checkpoint_sha256": "49d6b01a298b845a6064780371355c58a6690caaf6e34d15547a8cfeab49692a",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.004006410256410256
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.017227564102564104
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.04046474358974359
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.07411858974358974
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.11378205128205128
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.1450320512820513
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.18028846153846154
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.22155448717948717
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.27283653846153844
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.3217147435897436
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.36738782051282054
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.4230769230769231
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.4751602564102564
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.5160256410256411
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.5596955128205128
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.5897435897435898
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.6129807692307693
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.6314102564102564
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.6534455128205128
+        }
+      ]
+    },
+    {
+      "fraction": 0.1,
+      "method": "labeled_only",
+      "seed": 42,
+      "target_labels_exposed": 270,
+      "source_accuracy": 71.50326797385621,
+      "target_accuracy": 70.32679738562092,
+      "balance_score": 70.91015330863529,
+      "worst_domain_accuracy": 70.32679738562092,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f10_labeled_only_seed42.pth",
+      "checkpoint_sha256": "86a0e6c8db37ff9c5e16084732a9cc2146a812747a10f1c6604fba2d4eb13b80",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 27,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 28,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 29,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 30,
+          "coverage": 0.0
+        }
+      ]
+    },
+    {
+      "fraction": 0.1,
+      "method": "labeled_only",
+      "seed": 123,
+      "target_labels_exposed": 270,
+      "source_accuracy": 66.14379084967321,
+      "target_accuracy": 60.65359477124183,
+      "balance_score": 63.27983289535746,
+      "worst_domain_accuracy": 60.65359477124183,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f10_labeled_only_seed123.pth",
+      "checkpoint_sha256": "340dc2bdc5a4ee4685a8f817376a9d5d91fca8f15b827ce9e3a5c5fbc42058cd",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 27,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 28,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 29,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 30,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 31,
+          "coverage": 0.0
+        }
+      ]
+    },
+    {
+      "fraction": 0.1,
+      "method": "fixmatch",
+      "seed": 42,
+      "target_labels_exposed": 270,
+      "source_accuracy": 74.37908496732027,
+      "target_accuracy": 67.18954248366013,
+      "balance_score": 70.60175378246097,
+      "worst_domain_accuracy": 67.18954248366013,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f10_fixmatch_seed42.pth",
+      "checkpoint_sha256": "3b0e8393818ee92e1b6004e370422aece5c4df7c45edc69c87137a1162ae93d5",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0008445945945945946
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.0016891891891891893
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.0029560810810810812
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.0071790540540540545
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.011824324324324325
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.03842905405405406
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.08614864864864864
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.14315878378378377
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.20270270270270271
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.2639358108108108
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.32305743243243246
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.36782094594594594
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.40540540540540543
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.44636824324324326
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.48353040540540543
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.5097128378378378
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.5346283783783784
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.5494087837837838
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.5646114864864865
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.5768581081081081
+        },
+        {
+          "epoch": 27,
+          "coverage": 0.5844594594594594
+        },
+        {
+          "epoch": 28,
+          "coverage": 0.6026182432432432
+        },
+        {
+          "epoch": 29,
+          "coverage": 0.6131756756756757
+        },
+        {
+          "epoch": 30,
+          "coverage": 0.6211993243243243
+        },
+        {
+          "epoch": 31,
+          "coverage": 0.6317567567567568
+        },
+        {
+          "epoch": 32,
+          "coverage": 0.6431587837837838
+        },
+        {
+          "epoch": 33,
+          "coverage": 0.6490709459459459
+        },
+        {
+          "epoch": 34,
+          "coverage": 0.6575168918918919
+        },
+        {
+          "epoch": 35,
+          "coverage": 0.6672297297297297
+        },
+        {
+          "epoch": 36,
+          "coverage": 0.6782094594594594
+        },
+        {
+          "epoch": 37,
+          "coverage": 0.6811655405405406
+        },
+        {
+          "epoch": 38,
+          "coverage": 0.6938344594594594
+        },
+        {
+          "epoch": 39,
+          "coverage": 0.6980574324324325
+        },
+        {
+          "epoch": 40,
+          "coverage": 0.7014358108108109
+        },
+        {
+          "epoch": 41,
+          "coverage": 0.7111486486486487
+        },
+        {
+          "epoch": 42,
+          "coverage": 0.7119932432432432
+        },
+        {
+          "epoch": 43,
+          "coverage": 0.7107263513513513
+        },
+        {
+          "epoch": 44,
+          "coverage": 0.7162162162162162
+        },
+        {
+          "epoch": 45,
+          "coverage": 0.7225506756756757
+        }
+      ]
+    },
+    {
+      "fraction": 0.1,
+      "method": "fixmatch",
+      "seed": 123,
+      "target_labels_exposed": 270,
+      "source_accuracy": 67.45098039215686,
+      "target_accuracy": 59.08496732026144,
+      "balance_score": 62.991411440609305,
+      "worst_domain_accuracy": 59.08496732026144,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f10_fixmatch_seed123.pth",
+      "checkpoint_sha256": "52d944d3786ae2b3b4e2ab4b8777afab3ed133ec498bb868d48938330dcc05fa",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0004222972972972973
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.0046452702702702705
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.022381756756756757
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.04560810810810811
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.08361486486486487
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.11866554054054054
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.15371621621621623
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.19087837837837837
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.24113175675675674
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.2956081081081081
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.34755067567567566
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.3923141891891892
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.43327702702702703
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.46157094594594594
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.4890202702702703
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.49915540540540543
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.5211148648648649
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.5380067567567568
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.5485641891891891
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.5730574324324325
+        },
+        {
+          "epoch": 27,
+          "coverage": 0.5874155405405406
+        },
+        {
+          "epoch": 28,
+          "coverage": 0.5962837837837838
+        },
+        {
+          "epoch": 29,
+          "coverage": 0.6131756756756757
+        },
+        {
+          "epoch": 30,
+          "coverage": 0.6313344594594594
+        },
+        {
+          "epoch": 31,
+          "coverage": 0.6368243243243243
+        },
+        {
+          "epoch": 32,
+          "coverage": 0.6469594594594594
+        },
+        {
+          "epoch": 33,
+          "coverage": 0.659206081081081
+        },
+        {
+          "epoch": 34,
+          "coverage": 0.6706081081081081
+        },
+        {
+          "epoch": 35,
+          "coverage": 0.6786317567567568
+        },
+        {
+          "epoch": 36,
+          "coverage": 0.6735641891891891
+        },
+        {
+          "epoch": 37,
+          "coverage": 0.6853885135135135
+        },
+        {
+          "epoch": 38,
+          "coverage": 0.6896114864864865
+        },
+        {
+          "epoch": 39,
+          "coverage": 0.6967905405405406
+        },
+        {
+          "epoch": 40,
+          "coverage": 0.6951013513513513
+        }
+      ]
+    },
+    {
+      "fraction": 0.2,
+      "method": "labeled_only",
+      "seed": 42,
+      "target_labels_exposed": 540,
+      "source_accuracy": 74.2483660130719,
+      "target_accuracy": 72.6797385620915,
+      "balance_score": 73.45567883143768,
+      "worst_domain_accuracy": 72.6797385620915,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f20_labeled_only_seed42.pth",
+      "checkpoint_sha256": "8a104553537764fe23205755cc900f9cb776ad6b265b41214381cbfce328dbb2",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 27,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 28,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 29,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 30,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 31,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 32,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 33,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 34,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 35,
+          "coverage": 0.0
+        }
+      ]
+    },
+    {
+      "fraction": 0.2,
+      "method": "labeled_only",
+      "seed": 123,
+      "target_labels_exposed": 540,
+      "source_accuracy": 69.80392156862744,
+      "target_accuracy": 70.32679738562092,
+      "balance_score": 70.06438396254023,
+      "worst_domain_accuracy": 69.80392156862744,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f20_labeled_only_seed123.pth",
+      "checkpoint_sha256": "4a92070d53a2cba624ddfc8660f7a9299ee050db7dc2f35e79caf2dd6506803f",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 27,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 28,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 29,
+          "coverage": 0.0
+        }
+      ]
+    },
+    {
+      "fraction": 0.2,
+      "method": "fixmatch",
+      "seed": 42,
+      "target_labels_exposed": 540,
+      "source_accuracy": 74.50980392156863,
+      "target_accuracy": 77.51633986928104,
+      "balance_score": 75.98334260617402,
+      "worst_domain_accuracy": 74.50980392156863,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f20_fixmatch_seed42.pth",
+      "checkpoint_sha256": "7ba19679e3784a22e52e8a5b0020e8fd415fb2725220dcd6148f29c772ee828f",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.002840909090909091
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.010416666666666666
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.02462121212121212
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.04261363636363636
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.057291666666666664
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.07102272727272728
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.0928030303030303
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.13210227272727273
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.18418560606060605
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.24621212121212122
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.3072916666666667
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.3603219696969697
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.4024621212121212
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.4356060606060606
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.4678030303030303
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.49763257575757575
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.5255681818181818
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.5501893939393939
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.5696022727272727
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.5890151515151515
+        },
+        {
+          "epoch": 27,
+          "coverage": 0.6117424242424242
+        },
+        {
+          "epoch": 28,
+          "coverage": 0.631155303030303
+        },
+        {
+          "epoch": 29,
+          "coverage": 0.6439393939393939
+        },
+        {
+          "epoch": 30,
+          "coverage": 0.6581439393939394
+        },
+        {
+          "epoch": 31,
+          "coverage": 0.6676136363636364
+        },
+        {
+          "epoch": 32,
+          "coverage": 0.6851325757575758
+        },
+        {
+          "epoch": 33,
+          "coverage": 0.6927083333333334
+        },
+        {
+          "epoch": 34,
+          "coverage": 0.7111742424242424
+        },
+        {
+          "epoch": 35,
+          "coverage": 0.7182765151515151
+        },
+        {
+          "epoch": 36,
+          "coverage": 0.7239583333333334
+        },
+        {
+          "epoch": 37,
+          "coverage": 0.7329545454545454
+        },
+        {
+          "epoch": 38,
+          "coverage": 0.7386363636363636
+        },
+        {
+          "epoch": 39,
+          "coverage": 0.7419507575757576
+        },
+        {
+          "epoch": 40,
+          "coverage": 0.7410037878787878
+        },
+        {
+          "epoch": 41,
+          "coverage": 0.7443181818181818
+        },
+        {
+          "epoch": 42,
+          "coverage": 0.7443181818181818
+        },
+        {
+          "epoch": 43,
+          "coverage": 0.7504734848484849
+        },
+        {
+          "epoch": 44,
+          "coverage": 0.7533143939393939
+        },
+        {
+          "epoch": 45,
+          "coverage": 0.7509469696969697
+        }
+      ]
+    },
+    {
+      "fraction": 0.2,
+      "method": "fixmatch",
+      "seed": 123,
+      "target_labels_exposed": 540,
+      "source_accuracy": 69.93464052287581,
+      "target_accuracy": 71.11111111111111,
+      "balance_score": 70.51796931315003,
+      "worst_domain_accuracy": 69.93464052287581,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f20_fixmatch_seed123.pth",
+      "checkpoint_sha256": "08db5fe9e783d611ebf094f1fff487864a05cc820c55d8f1b17eb849ef67259a",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.002840909090909091
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.014678030303030304
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.03740530303030303
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.054924242424242424
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.07386363636363637
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.09706439393939394
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.12263257575757576
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.14678030303030304
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.1728219696969697
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.22206439393939395
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.26515151515151514
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.3229166666666667
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.3816287878787879
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.4251893939393939
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.45738636363636365
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.48674242424242425
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.5099431818181818
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.5364583333333334
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.556344696969697
+        },
+        {
+          "epoch": 27,
+          "coverage": 0.5771780303030303
+        },
+        {
+          "epoch": 28,
+          "coverage": 0.5994318181818182
+        },
+        {
+          "epoch": 29,
+          "coverage": 0.6098484848484849
+        }
+      ]
+    },
+    {
+      "fraction": 0.3,
+      "method": "labeled_only",
+      "seed": 42,
+      "target_labels_exposed": 810,
+      "source_accuracy": 75.29411764705883,
+      "target_accuracy": 76.99346405228758,
+      "balance_score": 76.13430951779854,
+      "worst_domain_accuracy": 75.29411764705883,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f30_labeled_only_seed42.pth",
+      "checkpoint_sha256": "24da7b919dab6a893a87302de884c3ee2ce4acc0a7713ce342b1ee3c9009345e",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 27,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 28,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 29,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 30,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 31,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 32,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 33,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 34,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 35,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 36,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 37,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 38,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 39,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 40,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 41,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 42,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 43,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 44,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 45,
+          "coverage": 0.0
+        }
+      ]
+    },
+    {
+      "fraction": 0.3,
+      "method": "labeled_only",
+      "seed": 123,
+      "target_labels_exposed": 810,
+      "source_accuracy": 67.58169934640523,
+      "target_accuracy": 77.38562091503267,
+      "balance_score": 72.15214790454804,
+      "worst_domain_accuracy": 67.58169934640523,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f30_labeled_only_seed123.pth",
+      "checkpoint_sha256": "18ca25c763dad7fc4d1b7742e31b32be42f01fd6fa03a1a297a50449e1142679",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.0
+        }
+      ]
+    },
+    {
+      "fraction": 0.3,
+      "method": "fixmatch",
+      "seed": 42,
+      "target_labels_exposed": 810,
+      "source_accuracy": 71.89542483660131,
+      "target_accuracy": 75.16339869281046,
+      "balance_score": 73.49310094408133,
+      "worst_domain_accuracy": 71.89542483660131,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f30_fixmatch_seed42.pth",
+      "checkpoint_sha256": "05a49c8a4c50ef6026d763d0075366de183d6156ac5411c0b7dc423ac4e8a033",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.0005387931034482759
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.0005387931034482759
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.003232758620689655
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.005387931034482759
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.013469827586206896
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.029633620689655173
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.061422413793103446
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.09752155172413793
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.1341594827586207
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.16702586206896552
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.19935344827586207
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.2349137931034483
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.2801724137931034
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.3151939655172414
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.35560344827586204
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.40032327586206895
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.421875
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.4579741379310345
+        },
+        {
+          "epoch": 27,
+          "coverage": 0.47683189655172414
+        },
+        {
+          "epoch": 28,
+          "coverage": 0.49353448275862066
+        },
+        {
+          "epoch": 29,
+          "coverage": 0.5161637931034483
+        },
+        {
+          "epoch": 30,
+          "coverage": 0.53125
+        },
+        {
+          "epoch": 31,
+          "coverage": 0.5501077586206896
+        },
+        {
+          "epoch": 32,
+          "coverage": 0.5727370689655172
+        },
+        {
+          "epoch": 33,
+          "coverage": 0.5915948275862069
+        },
+        {
+          "epoch": 34,
+          "coverage": 0.6023706896551724
+        },
+        {
+          "epoch": 35,
+          "coverage": 0.6142241379310345
+        },
+        {
+          "epoch": 36,
+          "coverage": 0.6260775862068966
+        },
+        {
+          "epoch": 37,
+          "coverage": 0.634698275862069
+        },
+        {
+          "epoch": 38,
+          "coverage": 0.6487068965517241
+        },
+        {
+          "epoch": 39,
+          "coverage": 0.6519396551724138
+        },
+        {
+          "epoch": 40,
+          "coverage": 0.6573275862068966
+        },
+        {
+          "epoch": 41,
+          "coverage": 0.671875
+        },
+        {
+          "epoch": 42,
+          "coverage": 0.6713362068965517
+        },
+        {
+          "epoch": 43,
+          "coverage": 0.6761853448275862
+        },
+        {
+          "epoch": 44,
+          "coverage": 0.681573275862069
+        },
+        {
+          "epoch": 45,
+          "coverage": 0.6745689655172413
+        }
+      ]
+    },
+    {
+      "fraction": 0.3,
+      "method": "fixmatch",
+      "seed": 123,
+      "target_labels_exposed": 810,
+      "source_accuracy": 67.84313725490196,
+      "target_accuracy": 75.55555555555556,
+      "balance_score": 71.49194773625037,
+      "worst_domain_accuracy": 67.84313725490196,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f30_fixmatch_seed123.pth",
+      "checkpoint_sha256": "724502c93d5263967d707d56cc27d5f149cd39fe544cfcfe868246c4e42297d1",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.0005387931034482759
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.005387931034482759
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.020474137931034482
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.04202586206896552
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.05441810344827586
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.07004310344827586
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.08135775862068965
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.09375
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.109375
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.1320043103448276
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.17349137931034483
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.2165948275862069
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.24838362068965517
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.2801724137931034
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.3265086206896552
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.36637931034482757
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.41433189655172414
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.44665948275862066
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.4703663793103448
+        },
+        {
+          "epoch": 27,
+          "coverage": 0.4956896551724138
+        },
+        {
+          "epoch": 28,
+          "coverage": 0.5193965517241379
+        },
+        {
+          "epoch": 29,
+          "coverage": 0.540948275862069
+        },
+        {
+          "epoch": 30,
+          "coverage": 0.556573275862069
+        },
+        {
+          "epoch": 31,
+          "coverage": 0.5727370689655172
+        },
+        {
+          "epoch": 32,
+          "coverage": 0.5856681034482759
+        }
+      ]
+    },
+    {
+      "fraction": 0.4,
+      "method": "labeled_only",
+      "seed": 42,
+      "target_labels_exposed": 1080,
+      "source_accuracy": 74.77124183006536,
+      "target_accuracy": 77.51633986928104,
+      "balance_score": 76.11904962271032,
+      "worst_domain_accuracy": 74.77124183006536,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f40_labeled_only_seed42.pth",
+      "checkpoint_sha256": "005c8030032032cfadb89f1313a616c75afe7488f978c79bb7a8f0229c9d7a6b",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 27,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 28,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 29,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 30,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 31,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 32,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 33,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 34,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 35,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 36,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 37,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 38,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 39,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 40,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 41,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 42,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 43,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 44,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 45,
+          "coverage": 0.0
+        }
+      ]
+    },
+    {
+      "fraction": 0.4,
+      "method": "labeled_only",
+      "seed": 123,
+      "target_labels_exposed": 1080,
+      "source_accuracy": 68.62745098039215,
+      "target_accuracy": 79.34640522875817,
+      "balance_score": 73.59869742950184,
+      "worst_domain_accuracy": 68.62745098039215,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f40_labeled_only_seed123.pth",
+      "checkpoint_sha256": "70d8ba4cfc12c042c1ba0a73d9107e215592b77be59edda4b70ec846886019bf",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.0
+        }
+      ]
+    },
+    {
+      "fraction": 0.4,
+      "method": "fixmatch",
+      "seed": 42,
+      "target_labels_exposed": 1080,
+      "source_accuracy": 71.63398692810458,
+      "target_accuracy": 73.85620915032679,
+      "balance_score": 72.72812689016905,
+      "worst_domain_accuracy": 71.63398692810458,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f40_fixmatch_seed42.pth",
+      "checkpoint_sha256": "9a1a7bfbbcc8c83d85206d3006478d8affc8e00db0d4a1b5cda59b80bd5283c7",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.000625
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.00125
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.00125
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.00375
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.006875
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.015625
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.031875
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.06125
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.08875
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.115
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.1475
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.171875
+        },
+        {
+          "epoch": 22,
+          "coverage": 0.199375
+        },
+        {
+          "epoch": 23,
+          "coverage": 0.236875
+        },
+        {
+          "epoch": 24,
+          "coverage": 0.280625
+        },
+        {
+          "epoch": 25,
+          "coverage": 0.3175
+        },
+        {
+          "epoch": 26,
+          "coverage": 0.348125
+        },
+        {
+          "epoch": 27,
+          "coverage": 0.3775
+        },
+        {
+          "epoch": 28,
+          "coverage": 0.405
+        },
+        {
+          "epoch": 29,
+          "coverage": 0.4325
+        },
+        {
+          "epoch": 30,
+          "coverage": 0.453125
+        },
+        {
+          "epoch": 31,
+          "coverage": 0.47
+        },
+        {
+          "epoch": 32,
+          "coverage": 0.479375
+        },
+        {
+          "epoch": 33,
+          "coverage": 0.50125
+        },
+        {
+          "epoch": 34,
+          "coverage": 0.51375
+        },
+        {
+          "epoch": 35,
+          "coverage": 0.525
+        },
+        {
+          "epoch": 36,
+          "coverage": 0.5375
+        },
+        {
+          "epoch": 37,
+          "coverage": 0.543125
+        },
+        {
+          "epoch": 38,
+          "coverage": 0.5525
+        },
+        {
+          "epoch": 39,
+          "coverage": 0.56125
+        },
+        {
+          "epoch": 40,
+          "coverage": 0.565625
+        },
+        {
+          "epoch": 41,
+          "coverage": 0.576875
+        },
+        {
+          "epoch": 42,
+          "coverage": 0.5775
+        },
+        {
+          "epoch": 43,
+          "coverage": 0.5825
+        },
+        {
+          "epoch": 44,
+          "coverage": 0.58125
+        }
+      ]
+    },
+    {
+      "fraction": 0.4,
+      "method": "fixmatch",
+      "seed": 123,
+      "target_labels_exposed": 1080,
+      "source_accuracy": 63.66013071895425,
+      "target_accuracy": 62.87581699346405,
+      "balance_score": 63.26554313185329,
+      "worst_domain_accuracy": 62.87581699346405,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f40_fixmatch_seed123.pth",
+      "checkpoint_sha256": "b35d8bdefd751faba1a05851c00bf284feb6aca0fd8a73aabd1418ba971a171d",
+      "pseudo_history": [
+        {
+          "epoch": 0,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 1,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 2,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 3,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 4,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 5,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 6,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 7,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 8,
+          "coverage": 0.0
+        },
+        {
+          "epoch": 9,
+          "coverage": 0.00125
+        },
+        {
+          "epoch": 10,
+          "coverage": 0.006875
+        },
+        {
+          "epoch": 11,
+          "coverage": 0.019375
+        },
+        {
+          "epoch": 12,
+          "coverage": 0.034375
+        },
+        {
+          "epoch": 13,
+          "coverage": 0.05
+        },
+        {
+          "epoch": 14,
+          "coverage": 0.0625
+        },
+        {
+          "epoch": 15,
+          "coverage": 0.080625
+        },
+        {
+          "epoch": 16,
+          "coverage": 0.099375
+        },
+        {
+          "epoch": 17,
+          "coverage": 0.118125
+        },
+        {
+          "epoch": 18,
+          "coverage": 0.130625
+        },
+        {
+          "epoch": 19,
+          "coverage": 0.145
+        },
+        {
+          "epoch": 20,
+          "coverage": 0.168125
+        },
+        {
+          "epoch": 21,
+          "coverage": 0.19375
+        }
+      ]
+    }
+  ],
+  "aggregated": [
+    {
+      "fraction": 0.05,
+      "method": "labeled_only",
+      "n": 2,
+      "source_accuracy_mean": 67.64705882352942,
+      "source_accuracy_sd": 4.898909725867587,
+      "target_accuracy_mean": 48.954248366013076,
+      "target_accuracy_sd": 7.487012977269326,
+      "balance_score_mean": 56.75718868539822,
+      "balance_score_sd": 6.771824163764152,
+      "worst_domain_accuracy_mean": 48.954248366013076,
+      "worst_domain_accuracy_sd": 7.487012977269326
+    },
+    {
+      "fraction": 0.05,
+      "method": "fixmatch",
+      "n": 2,
+      "source_accuracy_mean": 70.58823529411765,
+      "source_accuracy_sd": 4.251883913017144,
+      "target_accuracy_mean": 50.98039215686275,
+      "target_accuracy_sd": 6.285393610547092,
+      "balance_score_mean": 59.17426966074545,
+      "balance_score_sd": 5.736178961045745,
+      "worst_domain_accuracy_mean": 50.98039215686275,
+      "worst_domain_accuracy_sd": 6.285393610547092
+    },
+    {
+      "fraction": 0.1,
+      "method": "labeled_only",
+      "n": 2,
+      "source_accuracy_mean": 68.82352941176471,
+      "source_accuracy_sd": 3.7897226181239767,
+      "target_accuracy_mean": 65.49019607843138,
+      "target_accuracy_sd": 6.839987164418896,
+      "balance_score_mean": 67.09499310199638,
+      "balance_score_sd": 5.395451306854893,
+      "worst_domain_accuracy_mean": 65.49019607843138,
+      "worst_domain_accuracy_sd": 6.839987164418896
+    },
+    {
+      "fraction": 0.1,
+      "method": "fixmatch",
+      "n": 2,
+      "source_accuracy_mean": 70.91503267973857,
+      "source_accuracy_sd": 4.898909725867587,
+      "target_accuracy_mean": 63.13725490196079,
+      "target_accuracy_sd": 5.730800056675287,
+      "balance_score_mean": 66.79658261153514,
+      "balance_score_sd": 5.381324677074426,
+      "worst_domain_accuracy_mean": 63.13725490196079,
+      "worst_domain_accuracy_sd": 5.730800056675287
+    },
+    {
+      "fraction": 0.2,
+      "method": "labeled_only",
+      "n": 2,
+      "source_accuracy_mean": 72.02614379084967,
+      "source_accuracy_sd": 3.1426968052735536,
+      "target_accuracy_mean": 71.50326797385621,
+      "target_accuracy_sd": 1.6637806616154,
+      "balance_score_mean": 71.76003139698895,
+      "balance_score_sd": 2.3980075988005285,
+      "worst_domain_accuracy_mean": 71.24183006535947,
+      "worst_domain_accuracy_sd": 2.033509697529943
+    },
+    {
+      "fraction": 0.2,
+      "method": "fixmatch",
+      "n": 2,
+      "source_accuracy_mean": 72.22222222222223,
+      "source_accuracy_sd": 3.235129064252187,
+      "target_accuracy_mean": 74.31372549019608,
+      "target_accuracy_sd": 4.529180689953043,
+      "balance_score_mean": 73.25065595966203,
+      "balance_score_sd": 3.864602517213113,
+      "worst_domain_accuracy_mean": 72.22222222222223,
+      "worst_domain_accuracy_sd": 3.235129064252187
+    },
+    {
+      "fraction": 0.3,
+      "method": "labeled_only",
+      "n": 2,
+      "source_accuracy_mean": 71.43790849673204,
+      "source_accuracy_sd": 5.453503279739387,
+      "target_accuracy_mean": 77.18954248366012,
+      "target_accuracy_sd": 0.2772967769359,
+      "balance_score_mean": 74.1432287111733,
+      "balance_score_sd": 2.8158134805101884,
+      "worst_domain_accuracy_mean": 71.43790849673204,
+      "worst_domain_accuracy_sd": 5.453503279739387
+    },
+    {
+      "fraction": 0.3,
+      "method": "fixmatch",
+      "n": 2,
+      "source_accuracy_mean": 69.86928104575163,
+      "source_accuracy_sd": 2.8654000283376435,
+      "target_accuracy_mean": 75.359477124183,
+      "target_accuracy_sd": 0.2772967769359,
+      "balance_score_mean": 72.49252434016586,
+      "balance_score_sd": 1.4150290034504893,
+      "worst_domain_accuracy_mean": 69.86928104575163,
+      "worst_domain_accuracy_sd": 2.8654000283376435
+    },
+    {
+      "fraction": 0.4,
+      "method": "labeled_only",
+      "n": 2,
+      "source_accuracy_mean": 71.69934640522877,
+      "source_accuracy_sd": 4.344316171995787,
+      "target_accuracy_mean": 78.43137254901961,
+      "target_accuracy_sd": 1.2940516257008767,
+      "balance_score_mean": 74.85887352610608,
+      "balance_score_sd": 1.7821581267961046,
+      "worst_domain_accuracy_mean": 71.69934640522877,
+      "worst_domain_accuracy_sd": 4.344316171995787
+    },
+    {
+      "fraction": 0.4,
+      "method": "fixmatch",
+      "n": 2,
+      "source_accuracy_mean": 67.64705882352942,
+      "source_accuracy_sd": 5.638367797696653,
+      "target_accuracy_mean": 68.36601307189542,
+      "target_accuracy_sd": 7.764309754205225,
+      "balance_score_mean": 67.99683501101117,
+      "balance_score_sd": 6.69105714305076,
+      "worst_domain_accuracy_mean": 67.25490196078431,
+      "worst_domain_accuracy_sd": 6.192961351568458
+    }
+  ]
+}

@@ -25,7 +25,7 @@ from sklearn.metrics import confusion_matrix
 from _project_paths import DATASETS_DIR, PROJECT_ROOT, RESULTS_DIR
 
 from models.crossvit import CrossViTFaultDiagnosis
-from data.data_processor_128 import load_csv_data, MultiModalFaultDataset
+from data.data_processor_v2 import load_csv_data, MultiModalFaultDataset
 
 
 def plot_confusion_matrix(y_true, y_pred, class_names, title, save_path):
@@ -425,25 +425,25 @@ def try_improved_models(source_power='1.0kW', target_power='3.0kW', base_path=st
     print(f'Source: {source_power} -> Target: {target_power}')
     print('=' * 80)
 
-    # 加载数据 - 使用 7:2:1 分割 (训练:测试:验证)
-    print('\nLoading data with 7:2:1 split (train:test:val)...')
+    # 加载数据 - 使用 按原始时间块 70:20:10 分割（训练:测试:验证）
+    print('\nLoading data with time-blocked 70:20:10 split (train:test:val)...')
     source_data = load_csv_data(
         os.path.join(base_path, f'dataset2_{source_power}.csv'),
         window_size=1024,
         stride=128,
-        spec_size=(128, 128),
+        spec_size=None,
         test_size=0.10,
         val_size=0.05,
-        split_mode='721'  # 7:2:1 分割
+        split_mode='time_blocked'  # time-blocked 70:20:10 split
     )
     target_data = load_csv_data(
         os.path.join(base_path, f'dataset2_{target_power}.csv'),
         window_size=1024,
         stride=128,
-        spec_size=(128, 128),
+        spec_size=None,
         test_size=0.10,
         val_size=0.05,
-        split_mode='721'  # 7:2:1 分割
+        split_mode='time_blocked'  # time-blocked 70:20:10 split
     )
 
     # 尝试不同配置
@@ -578,8 +578,9 @@ def try_improved_models(source_power='1.0kW', target_power='3.0kW', base_path=st
         results.append(result)
 
         # Track best model
-        if target_results_after['test'] > best_target_acc:
-            best_target_acc = target_results_after['test']
+        # Configuration selection must use validation data, never the test set.
+        if target_results_after['val'] > best_target_acc:
+            best_target_acc = target_results_after['val']
             best_model = model
             best_config_name = cfg_dict['name']
             # Save best predictions for visualization
@@ -613,7 +614,7 @@ def try_improved_models(source_power='1.0kW', target_power='3.0kW', base_path=st
         print(f'  Target - Train: {r["target"]["train_acc"]:.1f}% | Val: {r["target"]["val_acc"]:.1f}% | Test: {r["target"]["test_acc"]:.1f}%')
         print(f'  Target Improvement: +{r["target"]["improvement"]:.1f}% (vs EXP2: +{r["vs_exp2"]:.1f}%)')
 
-    best_result = max(results, key=lambda x: x['target']['test_acc'])
+    best_result = max(results, key=lambda x: x['target']['val_acc'])
     print(f'\n🏆 Best config: {best_result["config_name"]}')
     print(f'   Source - Train: {best_result["source"]["train_acc"]:.1f}% | Val: {best_result["source"]["val_acc"]:.1f}% | Test: {best_result["source"]["test_acc"]:.1f}%')
     print(f'   Target - Train: {best_result["target"]["train_acc"]:.1f}% | Val: {best_result["target"]["val_acc"]:.1f}% | Test: {best_result["target"]["test_acc"]:.1f}%')

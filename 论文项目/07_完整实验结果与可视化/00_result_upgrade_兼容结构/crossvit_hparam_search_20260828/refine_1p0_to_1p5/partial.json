@@ -1,0 +1,154 @@
+{
+  "rows": [
+    {
+      "lr": 0.0002,
+      "weight": 0.7,
+      "source_val_accuracy": 82.48366013071896,
+      "target_val_accuracy": 79.6078431372549,
+      "balance_score": 81.02024035420621,
+      "worst_domain_accuracy": 79.6078431372549,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/refine_1p0_to_1p5/models/1.0kW_to_1.5kW_replay_refine_lr2.0em04_w0.7_seed42.pth",
+      "checkpoint_sha256": "81f0539935403612cafdb28ea3fd1789c735f45d0d9adbe6e961a8a28cd817cf"
+    },
+    {
+      "lr": 0.0002,
+      "weight": 1.0,
+      "source_val_accuracy": 80.7843137254902,
+      "target_val_accuracy": 79.47712418300654,
+      "balance_score": 80.12538783865912,
+      "worst_domain_accuracy": 79.47712418300654,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/refine_1p0_to_1p5/models/1.0kW_to_1.5kW_replay_refine_lr2.0em04_w1_seed42.pth",
+      "checkpoint_sha256": "8b236ccfc0677523480e5f31ea19e386d132fc54004b28ff9d22b74bf96f372e"
+    },
+    {
+      "lr": 0.0002,
+      "weight": 1.3,
+      "source_val_accuracy": 87.05882352941177,
+      "target_val_accuracy": 77.90849673202614,
+      "balance_score": 82.22988720052203,
+      "worst_domain_accuracy": 77.90849673202614,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/refine_1p0_to_1p5/models/1.0kW_to_1.5kW_replay_refine_lr2.0em04_w1.3_seed42.pth",
+      "checkpoint_sha256": "1dd4720700f9f9d1967177119acbedc1e4f446f468c67883061d8557ffa8e4ef"
+    },
+    {
+      "lr": 0.00025,
+      "weight": 0.7,
+      "source_val_accuracy": 81.83006535947712,
+      "target_val_accuracy": 80.0,
+      "balance_score": 80.90468497576735,
+      "worst_domain_accuracy": 80.0,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/refine_1p0_to_1p5/models/1.0kW_to_1.5kW_replay_refine_lr2.5em04_w0.7_seed42.pth",
+      "checkpoint_sha256": "18033f8efe3cf21656474678df8a0c0c9af43ed94c46a865cba4fa718c6888fa"
+    },
+    {
+      "lr": 0.00025,
+      "weight": 1.0,
+      "source_val_accuracy": 85.62091503267973,
+      "target_val_accuracy": 80.13071895424837,
+      "balance_score": 82.78489103317457,
+      "worst_domain_accuracy": 80.13071895424837,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/refine_1p0_to_1p5/models/1.0kW_to_1.5kW_replay_refine_lr2.5em04_w1_seed42.pth",
+      "checkpoint_sha256": "53c9e71b10edb876abaf09c6a16ee21181f256af6dd11c37e5205e8c55bd616e"
+    },
+    {
+      "lr": 0.00025,
+      "weight": 1.3,
+      "source_val_accuracy": 81.17647058823529,
+      "target_val_accuracy": 79.86928104575163,
+      "balance_score": 80.51757066462949,
+      "worst_domain_accuracy": 79.86928104575163,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/refine_1p0_to_1p5/models/1.0kW_to_1.5kW_replay_refine_lr2.5em04_w1.3_seed42.pth",
+      "checkpoint_sha256": "f36553fa89f32751c83c9f05c9de044c7855a90e5e4e1639250382d6ec5f93b9"
+    },
+    {
+      "lr": 0.0003,
+      "weight": 0.7,
+      "source_val_accuracy": 81.30718954248366,
+      "target_val_accuracy": 79.86928104575163,
+      "balance_score": 80.58182126594892,
+      "worst_domain_accuracy": 79.86928104575163,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/refine_1p0_to_1p5/models/1.0kW_to_1.5kW_replay_refine_lr3.0em04_w0.7_seed42.pth",
+      "checkpoint_sha256": "8814834b7fa97f0a6678a05939b73d5e640b9258a4eb8aea132490e12ffe71c2"
+    },
+    {
+      "lr": 0.0003,
+      "weight": 1.0,
+      "source_val_accuracy": 80.0,
+      "target_val_accuracy": 76.47058823529412,
+      "balance_score": 78.19548872180452,
+      "worst_domain_accuracy": 76.47058823529412,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/refine_1p0_to_1p5/models/1.0kW_to_1.5kW_replay_refine_lr3.0em04_w1_seed42.pth",
+      "checkpoint_sha256": "9f2f153306fb3b8def10e1dd0f5316a7f9ac910bf2eafebf5cf7a82ecc9a53f5"
+    },
+    {
+      "lr": 0.0003,
+      "weight": 1.3,
+      "source_val_accuracy": 87.05882352941177,
+      "target_val_accuracy": 71.63398692810458,
+      "balance_score": 78.59676325225313,
+      "worst_domain_accuracy": 71.63398692810458,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/refine_1p0_to_1p5/models/1.0kW_to_1.5kW_replay_refine_lr3.0em04_w1.3_seed42.pth",
+      "checkpoint_sha256": "caa2b07b7cb312c89ba1613adad86f840797fbf3a5276cfbbaeefd8a162ae591"
+    },
+    {
+      "lr": 0.00035,
+      "weight": 0.7,
+      "source_val_accuracy": 87.97385620915033,
+      "target_val_accuracy": 70.98039215686275,
+      "balance_score": 78.5687564499484,
+      "worst_domain_accuracy": 70.98039215686275,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/refine_1p0_to_1p5/models/1.0kW_to_1.5kW_replay_refine_lr3.5em04_w0.7_seed42.pth",
+      "checkpoint_sha256": "e86f7685714f3c17402edfd14a7bf3e83800a970c8b0597de90e4d0beb700e43"
+    },
+    {
+      "lr": 0.00035,
+      "weight": 1.0,
+      "source_val_accuracy": 79.73856209150327,
+      "target_val_accuracy": 72.81045751633987,
+      "balance_score": 76.11718780628503,
+      "worst_domain_accuracy": 72.81045751633987,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/refine_1p0_to_1p5/models/1.0kW_to_1.5kW_replay_refine_lr3.5em04_w1_seed42.pth",
+      "checkpoint_sha256": "f64ed766a30554882dad087913991ef075bebe22d3eb5698b72a6a1aa70c07bf"
+    },
+    {
+      "lr": 0.00035,
+      "weight": 1.3,
+      "source_val_accuracy": 81.56862745098039,
+      "target_val_accuracy": 73.0718954248366,
+      "balance_score": 77.08683473389354,
+      "worst_domain_accuracy": 73.0718954248366,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/refine_1p0_to_1p5/models/1.0kW_to_1.5kW_replay_refine_lr3.5em04_w1.3_seed42.pth",
+      "checkpoint_sha256": "768603e038b63c0de2a9003f9da8e2fde82495bf415cc8aa6582caaa8cdce049"
+    },
+    {
+      "lr": 0.0004,
+      "weight": 0.7,
+      "source_val_accuracy": 86.27450980392157,
+      "target_val_accuracy": 75.29411764705883,
+      "balance_score": 80.41119360365506,
+      "worst_domain_accuracy": 75.29411764705883,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/refine_1p0_to_1p5/models/1.0kW_to_1.5kW_replay_refine_lr4.0em04_w0.7_seed42.pth",
+      "checkpoint_sha256": "22273c09e3c872ae020b7b9cb527894d0fb9e124e0555c0e6e86f1ce425c6b45"
+    },
+    {
+      "lr": 0.0004,
+      "weight": 1.0,
+      "source_val_accuracy": 80.65359477124183,
+      "target_val_accuracy": 71.11111111111111,
+      "balance_score": 75.58235237821802,
+      "worst_domain_accuracy": 71.11111111111111,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/refine_1p0_to_1p5/models/1.0kW_to_1.5kW_replay_refine_lr4.0em04_w1_seed42.pth",
+      "checkpoint_sha256": "7b5e39372160a3b557cf15422dfdf02f5efd6f38d1ddf2d2b276ddac7908691c"
+    },
+    {
+      "lr": 0.0004,
+      "weight": 1.3,
+      "source_val_accuracy": 70.19607843137256,
+      "target_val_accuracy": 67.84313725490196,
+      "balance_score": 68.99955436720143,
+      "worst_domain_accuracy": 67.84313725490196,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/crossvit_hparam_search_20260828/refine_1p0_to_1p5/models/1.0kW_to_1.5kW_replay_refine_lr4.0em04_w1.3_seed42.pth",
+      "checkpoint_sha256": "2c72aaa02a274f768853a994e230dd496c112176969a75d3016f6d5008e228db"
+    }
+  ]
+}

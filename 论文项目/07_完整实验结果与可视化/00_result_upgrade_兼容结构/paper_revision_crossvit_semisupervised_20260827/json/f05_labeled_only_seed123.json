@@ -1,0 +1,142 @@
+{
+  "fraction": 0.05,
+  "method": "labeled_only",
+  "seed": 123,
+  "target_labels_exposed": 135,
+  "source_accuracy": 64.18300653594771,
+  "target_accuracy": 43.66013071895425,
+  "balance_score": 51.968785898197666,
+  "worst_domain_accuracy": 43.66013071895425,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_semisupervised_20260827/models/f05_labeled_only_seed123.pth",
+  "checkpoint_sha256": "202c3f8a2774c85fb1494263790bcde8978d28a634fe2e47f219c2f1ae251a67",
+  "pseudo_history": [
+    {
+      "epoch": 0,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 1,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 2,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 3,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 4,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 5,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 6,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 7,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 8,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 9,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 10,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 11,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 12,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 13,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 14,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 15,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 16,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 17,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 18,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 19,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 20,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 21,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 22,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 23,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 24,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 25,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 26,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 27,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 28,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 29,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 30,
+      "coverage": 0.0
+    },
+    {
+      "epoch": 31,
+      "coverage": 0.0
+    }
+  ]
+}

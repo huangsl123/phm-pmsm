@@ -1,0 +1,14 @@
+{
+  "direction": "1.0kW_to_1.5kW",
+  "source_power": "1.0kW",
+  "target_power": "1.5kW",
+  "method": "fine_tune",
+  "seed": 123,
+  "source_accuracy": 41.96078431372549,
+  "target_accuracy": 74.90196078431373,
+  "balance_score": 53.788656402158175,
+  "worst_domain_accuracy": 41.96078431372549,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_full_tokenresidual_20260827/models/1.0kW_to_1.5kW_fine_tune_seed123.pth",
+  "checkpoint_sha256": "c79da3fe0ec80b52f2c6efa135304a4732625fa414f62707ba4bb9f47295fb37",
+  "target_labels_used_for_training": true
+}

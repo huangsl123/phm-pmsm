@@ -1,0 +1,33 @@
+{
+  "completed": 2,
+  "runs": [
+    {
+      "direction": "1.0kW_to_3.0kW",
+      "source_power": "1.0kW",
+      "target_power": "3.0kW",
+      "method": "source_only",
+      "seed": 42,
+      "source_accuracy": 65.7516339869281,
+      "target_accuracy": 7.973856209150327,
+      "balance_score": 14.222871181569555,
+      "worst_domain_accuracy": 7.973856209150327,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_full_globalnorm_20260827/models/1.0kW_to_3.0kW_source_only_seed42.pth",
+      "checkpoint_sha256": "10a7322e63de4739ac9fc77963c04c835c4605252aa9312c5e391bfc3ea99995",
+      "target_labels_used_for_training": false
+    },
+    {
+      "direction": "1.0kW_to_3.0kW",
+      "source_power": "1.0kW",
+      "target_power": "3.0kW",
+      "method": "replay",
+      "seed": 42,
+      "source_accuracy": 66.66666666666667,
+      "target_accuracy": 83.26797385620915,
+      "balance_score": 74.04824179017727,
+      "worst_domain_accuracy": 66.66666666666667,
+      "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_crossvit_full_globalnorm_20260827/models/1.0kW_to_3.0kW_replay_seed42.pth",
+      "checkpoint_sha256": "20c89c93850419cf4b886a97f8a326ecf8fda17f3a6382c8b97d1d95e6cba002",
+      "target_labels_used_for_training": true
+    }
+  ]
+}

@@ -25,7 +25,7 @@ from sklearn.metrics import confusion_matrix
 from _project_paths import DATASETS_DIR, PROJECT_ROOT, RESULTS_DIR
 
 from models.crossvit import CrossViTFaultDiagnosis
-from data.data_processor_128 import load_csv_data, MultiModalFaultDataset
+from data.data_processor_v2 import load_csv_data, MultiModalFaultDataset
 
 
 def get_version_info():
@@ -416,27 +416,27 @@ def try_improved_models_v2(source_power='1.0kW', target_power='3.0kW', base_path
         print(f'GPU: {version_info["gpu_name"]}')
     print('=' * 80)
 
-    # 加载数据 - 使用 7:2:1 分割 (训练:测试:验证)
-    print('\nLoading data with 7:2:1 split (train:test:val)...')
+    # 加载数据 - 使用 按原始时间块 70:20:10 分割（训练:测试:验证）
+    print('\nLoading data with time-blocked 70:20:10 split (train:test:val)...')
     source_data = load_csv_data(
         os.path.join(base_path, f'dataset2_{source_power}.csv'),
         window_size=1024,
         stride=128,
-        spec_size=(128, 128),
+        spec_size=None,
         test_size=0.10,
         val_size=0.05,
         random_state=42,
-        split_mode='721'  # 7:2:1 分割
+        split_mode='time_blocked'  # time-blocked 70:20:10 split
     )
     target_data = load_csv_data(
         os.path.join(base_path, f'dataset2_{target_power}.csv'),
         window_size=1024,
         stride=128,
-        spec_size=(128, 128),
+        spec_size=None,
         test_size=0.10,
         val_size=0.05,
         random_state=42,
-        split_mode='721'  # 7:2:1 分割
+        split_mode='time_blocked'  # time-blocked 70:20:10 split
     )
 
     # 改进的配置列表 - 尝试多种防遗忘策略
@@ -629,9 +629,10 @@ def try_improved_models_v2(source_power='1.0kW', target_power='3.0kW', base_path
         print(f'    Target Improvement: +{target_results_after["test"] - target_results_before["test"]:.1f}%')
 
         # 计算平衡分：目标域准确率 + 源域保持率（鼓励源域保持在40%以上）
-        source_retention = source_results_after["test"]
-        target_acc = target_results_after["test"]
-        balance_score = target_acc + max(0, min(source_retention - 40, 20)) / 2  # 源域40-60%时额外加分
+        source_retention = source_results_after["val"]
+        target_acc = target_results_after["val"]
+        source_reference = source_results_before["val"]
+        balance_score = target_acc - max(0.0, source_reference - source_retention)
 
         result = {
             'config_name': cfg_dict['name'],
@@ -698,9 +699,9 @@ def try_improved_models_v2(source_power='1.0kW', target_power='3.0kW', base_path
         print(f'\n{r["config_name"]}:')
         print(f'  Source - Train: {r["source"]["train_acc"]:.1f}% | Val: {r["source"]["val_acc"]:.1f}% | Test: {r["source"]["test_acc"]:.1f}%')
         print(f'  Target - Train: {r["target"]["train_acc"]:.1f}% | Val: {r["target"]["val_acc"]:.1f}% | Test: {r["target"]["test_acc"]:.1f}%')
-        print(f'  Balance Score: {r["balance_score"]:.1f} (Target + Source retention bonus)')
+        print(f'  Validation Balance Score: {r["balance_score"]:.1f} (target minus forgetting penalty)')
 
-    best_result = max(results, key=lambda x: x['target']['test_acc'])
+    best_result = max(results, key=lambda x: x['target']['val_acc'])
     print(f'\n🏆 Best Target Accuracy: {best_result["config_name"]}')
     print(f'   Source: {best_result["source"]["test_acc"]:.1f}% | Target: {best_result["target"]["test_acc"]:.1f}%')
 

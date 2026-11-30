@@ -1,0 +1,19 @@
+{
+  "direction": "1.0kW_to_1.5kW",
+  "method": "freeze_input",
+  "seed": 123,
+  "config": {
+    "method": "lwf",
+    "alpha": 0.0,
+    "temperature": 2.0
+  },
+  "source_accuracy": 75.0326797385621,
+  "target_accuracy": 41.96078431372549,
+  "balance_score": 53.822324460510465,
+  "worst_domain_accuracy": 41.96078431372549,
+  "source_validation_accuracy": 69.23076923076923,
+  "target_validation_accuracy": 47.17948717948718,
+  "selection_rule": "maximum validation WDA; validation mean tie-break",
+  "target_labels_used_for_training": true,
+  "checkpoint": "/home/eai/phm/phm-pmsm/result_upgrade/paper_revision_multidirection_full_20260827/models/1.0kW_to_1.5kW_freeze_input_seed123.pth"
+}
