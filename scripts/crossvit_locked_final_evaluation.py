@@ -9,11 +9,12 @@ import torch
 import torch.nn as nn
 
 ROOT=Path(__file__).resolve().parents[1]; sys.path[:0]=[str(ROOT),str(ROOT/'scripts')]
+from _project_paths import RESULTS_DIR
 from paper_revision_crossvit_full import (CONFIGS,adapt,atomic_json,balance_score,evaluate,
     load_power,plot_confusions,plot_curves,seed_all,source_pretrain,state,worst_domain_accuracy)
 
-SEARCH=ROOT/'result_upgrade/crossvit_hparam_search_20260828'
-RUN=ROOT/'result_upgrade/crossvit_locked_final_20260828'
+SEARCH=RESULTS_DIR/'crossvit_hparam_search_20260828'
+RUN=RESULTS_DIR/'crossvit_locked_final_20260828'
 LOCKED={
  '1.0kW_to_3.0kW':{'method':'distill','lr':1e-4,'weight':.1,'temperature':4.,'epochs':35,'patience':10,
                     'validation_wda':83.39869281045752},

@@ -5,9 +5,11 @@ import sys
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DATASETS_DIR = PROJECT_ROOT / "datasets"
-RESULTS_DIR = PROJECT_ROOT / "result_upgrade"
-PAPER_ASSETS_DIR = PROJECT_ROOT / "PHM_会议论文_中英文与图"
+PAPER_DIR = PROJECT_ROOT / "论文项目"
+DATASETS_DIR = PAPER_DIR / "06_论文数据集/00_datasets_兼容结构"
+RESULTS_DIR = PAPER_DIR / "07_完整实验结果与可视化/00_result_upgrade_兼容结构"
+PAPER_ASSETS_DIR = PAPER_DIR / "04_最终图表与源文件/00_Drawio原始工作目录"
+PAPER_FIGURES_DIR = PAPER_DIR / "01_最终论文/英文论文_v18_最终修订/figures"
 
 project_root_text = str(PROJECT_ROOT)
 if project_root_text not in sys.path:

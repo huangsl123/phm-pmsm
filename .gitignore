@@ -1,36 +1,18 @@
-# Local archives and files already marked for deletion
-_archive_experiments/
-_archive_old_versions/
-_pending_delete_confirmed/
-
-# Large previously published weights and arrays use Git LFS (see .gitattributes).
-
-# Python and editor caches
+# Python/editor and build caches
 __pycache__/
 *.py[cod]
+.pytest_cache/
 .idea/
 .vscode/
 .DS_Store
 Thumbs.db
-
-# Rebuilt source-derived arrays are reproducible from datasets/*.zip.
-datasets/processed_v2/**/*.npy
-
-# Common temporary files
 *.tmp
 *.bak
 ~$*
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
 
-# Local arrays pending upload: Git LFS budget exceeded on 2026-11-30.
-/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/crossvit_raw_view_cache_20260827/1.0kW_w8192_n256_global_rms_native_stft_v2.npz
-/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/crossvit_raw_view_cache_20260827/1.0kW_w8192_n512_global_rms_native_stft_v2.npz
-/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/crossvit_raw_view_cache_20260827/1.0kW_w8192_n512_power_train_rms_native_stft_v2.npz
-/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/crossvit_raw_view_cache_20260827/1.5kW_w8192_n256_global_rms_native_stft_v2.npz
-/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/crossvit_raw_view_cache_20260827/1.5kW_w8192_n512_power_train_rms_native_stft_v2.npz
-/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/crossvit_raw_view_cache_20260827/3.0kW_w8192_n256_global_rms_native_stft_v2.npz
-/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/crossvit_raw_view_cache_20260827/3.0kW_w8192_n512_power_train_rms_native_stft_v2.npz
-/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/paper_revision_crossvit_full_20260827/raw_view_cache/1.0kW_w8192_n256_native_stft.npz
-/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/paper_revision_crossvit_full_20260827/raw_view_cache/1.5kW_w8192_n256_native_stft.npz
-/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/paper_revision_crossvit_full_20260827/raw_view_cache/3.0kW_w8192_n256_native_stft.npz
-/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/paper_revision_crossvit_full_globalnorm_20260827/raw_view_cache/1.0kW_w8192_n256_global_rms_native_stft_v2.npz
-/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/paper_revision_crossvit_full_globalnorm_20260827/raw_view_cache/3.0kW_w8192_n256_global_rms_native_stft_v2.npz
+# Rebuildable time/STFT views; source signals remain versioned.
+/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/crossvit_raw_view_cache_20260827/

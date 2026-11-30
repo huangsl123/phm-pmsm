@@ -31,7 +31,7 @@ except ImportError as exc:  # pragma: no cover - exercised by CLI users
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DATASETS = PROJECT_ROOT / "datasets"
+DEFAULT_DATASETS = PROJECT_ROOT / "论文项目/06_论文数据集/00_datasets_兼容结构"
 FORMAT_VERSION = 2
 
 # Table 2 of the source data article.  Percent fault ratios differ with motor

@@ -17,19 +17,11 @@ import numpy as np
 from PIL import Image
 
 
-ROOT = next(
-    parent for parent in Path(__file__).resolve().parents
-    if (parent / "result_upgrade").is_dir() and (parent / "datasets").is_dir()
-)
-RUN = ROOT / "result_upgrade" / "crossvit_locked_final_20260828"
+from _project_paths import RESULTS_DIR, PAPER_FIGURES_DIR
+
+OUT = PAPER_FIGURES_DIR
+RUN = RESULTS_DIR / "crossvit_locked_final_20260828"
 PLOTS = RUN / "visualizations" / "test_confusion"
-OUT = (
-    ROOT
-    / "00_论文项目_整理版_20260831"
-    / "01_最终论文"
-    / "英文论文_v18_最终修订"
-    / "figures"
-)
 LABELS = ["H"] + [f"IC-{x}" for x in (6, 5, 4, 3, 2, 1, 0.5)] + [
     f"IT-{x}" for x in (6, 5, 4, 3, 2, 1, 0.5)
 ]

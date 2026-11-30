@@ -9,10 +9,11 @@ import torch
 import torch.nn as nn
 
 ROOT=Path(__file__).resolve().parents[1]; sys.path[:0]=[str(ROOT),str(ROOT/'scripts')]
+from _project_paths import RESULTS_DIR
 from paper_revision_crossvit_full import (CONFIGS,adapt,atomic_json,balance_score,evaluate,
     load_power,plot_curves,seed_all,source_pretrain,state,worst_domain_accuracy)
 
-RUN=ROOT/'result_upgrade/crossvit_hparam_search_20260828'
+RUN=RESULTS_DIR/'crossvit_hparam_search_20260828'
 CANDIDATES=[{'lr':lr,'weight':weight} for lr in (2e-4,2.5e-4,3e-4,3.5e-4,4e-4)
             for weight in (.7,1.,1.3)]
 

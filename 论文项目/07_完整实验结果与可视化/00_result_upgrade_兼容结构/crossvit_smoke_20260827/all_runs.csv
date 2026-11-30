@@ -1,3 +1,0 @@
-direction,source_power,target_power,method,seed,source_accuracy,target_accuracy,balance_score,worst_domain_accuracy,checkpoint,checkpoint_sha256,target_labels_used_for_training
-1.0kW_to_1.5kW,1.0kW,1.5kW,source_only,42,13.333333333333334,3.3333333333333335,5.333333333333334,3.3333333333333335,/home/eai/phm/phm-pmsm/result_upgrade/crossvit_smoke_20260827/models/1.0kW_to_1.5kW_source_only_seed42.pth,2598b9dec9aa6a60ff5dd614aeaad6d11cf75ac352ca40e0ff5b7ef663302743,False
-1.0kW_to_1.5kW,1.0kW,1.5kW,replay,42,13.333333333333334,7.777777777777778,9.824561403508772,7.777777777777778,/home/eai/phm/phm-pmsm/result_upgrade/crossvit_smoke_20260827/models/1.0kW_to_1.5kW_replay_seed42.pth,e649b7e8f19ed174389bbd73ab6f43d00ee284063223be4c26ae7241170870a8,True

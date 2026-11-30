@@ -3,6 +3,6 @@
 Models module
 """
 
-from .crossvit import CrossViTFaultDiagnosis
+from .crossvit_corrected import CorrectedCrossViT
 
-__all__ = ['CrossViTFaultDiagnosis']
+__all__ = ['CorrectedCrossViT']

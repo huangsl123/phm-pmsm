@@ -21,6 +21,7 @@ import torch.nn as nn
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+from _project_paths import RESULTS_DIR
 from paper_revision_crossvit_full import (
     CONFIGS, adapt, atomic_json, balance_score, evaluate, load_power,
     model_factory, plot_curves, seed_all, source_pretrain, state,
@@ -59,7 +60,7 @@ def source_checkpoint(run, power, seed):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-dir", type=Path,
-                        default=ROOT / "result_upgrade/crossvit_hparam_search_20260828")
+                        default=RESULTS_DIR / "crossvit_hparam_search_20260828")
     parser.add_argument("--directions", nargs="+", default=list(DIRECTIONS))
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--epochs", type=int, default=35)
