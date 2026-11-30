@@ -1,7 +1,20 @@
 /datasets/processed_v2/**/*.npy filter=lfs diff=lfs merge=lfs -text
 /result_upgrade/corrected_retrain_20260817_133431/models/**/*.pth filter=lfs diff=lfs merge=lfs -text
 
-# Include model weights and arrays throughout the reorganized project.
-*.pth filter=lfs diff=lfs merge=lfs -text
-*.npz filter=lfs diff=lfs merge=lfs -text
+# Keep previously published large weights and arrays in Git LFS.
 *.npy filter=lfs diff=lfs merge=lfs -text
+"/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/corrected_retrain_20260817_133431/models/**/*.pth" filter=lfs diff=lfs merge=lfs -text
+
+# Newly added files under GitHub's size limit use ordinary Git.
+"/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/crossvit_raw_view_cache_20260827/1.0kW_w8192_n256_global_rms_native_stft_v2.npz" filter=lfs diff=lfs merge=lfs -text
+"/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/crossvit_raw_view_cache_20260827/1.0kW_w8192_n512_global_rms_native_stft_v2.npz" filter=lfs diff=lfs merge=lfs -text
+"/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/crossvit_raw_view_cache_20260827/1.0kW_w8192_n512_power_train_rms_native_stft_v2.npz" filter=lfs diff=lfs merge=lfs -text
+"/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/crossvit_raw_view_cache_20260827/1.5kW_w8192_n256_global_rms_native_stft_v2.npz" filter=lfs diff=lfs merge=lfs -text
+"/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/crossvit_raw_view_cache_20260827/1.5kW_w8192_n512_power_train_rms_native_stft_v2.npz" filter=lfs diff=lfs merge=lfs -text
+"/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/crossvit_raw_view_cache_20260827/3.0kW_w8192_n256_global_rms_native_stft_v2.npz" filter=lfs diff=lfs merge=lfs -text
+"/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/crossvit_raw_view_cache_20260827/3.0kW_w8192_n512_power_train_rms_native_stft_v2.npz" filter=lfs diff=lfs merge=lfs -text
+"/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/paper_revision_crossvit_full_20260827/raw_view_cache/1.0kW_w8192_n256_native_stft.npz" filter=lfs diff=lfs merge=lfs -text
+"/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/paper_revision_crossvit_full_20260827/raw_view_cache/1.5kW_w8192_n256_native_stft.npz" filter=lfs diff=lfs merge=lfs -text
+"/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/paper_revision_crossvit_full_20260827/raw_view_cache/3.0kW_w8192_n256_native_stft.npz" filter=lfs diff=lfs merge=lfs -text
+"/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/paper_revision_crossvit_full_globalnorm_20260827/raw_view_cache/1.0kW_w8192_n256_global_rms_native_stft_v2.npz" filter=lfs diff=lfs merge=lfs -text
+"/论文项目/07_完整实验结果与可视化/00_result_upgrade_兼容结构/paper_revision_crossvit_full_globalnorm_20260827/raw_view_cache/3.0kW_w8192_n256_global_rms_native_stft_v2.npz" filter=lfs diff=lfs merge=lfs -text
