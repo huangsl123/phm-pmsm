@@ -3,7 +3,7 @@ _archive_experiments/
 _archive_old_versions/
 _pending_delete_confirmed/
 
-# Model weights and arrays are stored with Git LFS (see .gitattributes).
+# Large previously published weights and arrays use Git LFS (see .gitattributes).
 
 # Python and editor caches
 __pycache__/
